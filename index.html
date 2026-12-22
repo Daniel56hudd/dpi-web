@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dan Performance Institute — Measured, Not Guessed.</title>
+  <meta name="description" content="Full-stack golf biomechanics studio: dual 200 fps optical capture, 240 fps Impact Vision, custom ESP32 dual force plates, markerless 3D skeletal + club triangulation, and the autonomous DPI Agent." />
+
+  <!-- Open Graph / Social Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://danhuddleston.com/" />
+  <meta property="og:title" content="Dan Performance Institute — Measured, Not Guessed." />
+  <meta property="og:description" content="Dual 200 fps capture, 240 fps Impact Vision, custom ESP32 dual force plates, markerless 3D kinematics, and autonomous forensic biomechanics." />
+  <meta property="og:image" content="https://danhuddleston.com/assets/promo-poster.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#06090f" />
+
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="nav-wrap">
+    <nav class="nav container" aria-label="Primary">
+      <a href="#top" class="brand">
+        <img src="assets/dpi-seal.png" alt="Dan Performance Institute Seal" class="brand-seal" width="40" height="40" />
+        <div class="brand-text">
+          <span class="brand-name">DAN PERFORMANCE INSTITUTE</span>
+          <span class="brand-sub">EST. 2026 · MEASURED, NOT GUESSED.</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#film">Film</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#explorer">3D Explorer</a>
+        <a href="#hardware">Hardware R&amp;D</a>
+      </div>
+
+      <a href="#explorer" class="btn btn-primary btn-sm">Launch 3D Lab</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Promo Film -->
+    <section class="hero container" id="film">
+      <div class="hero-copy reveal">
+        <div class="eyebrow">
+          <span class="dot-live"></span>
+          <span>FULL-STACK GOLF BIOMECHANICS LAB</span>
+        </div>
+        <h1>
+          Tour-Grade Telemetry.<br />
+          <span class="serif-accent">Measured, Not Guessed.</span>
+        </h1>
+        <p class="hero-lead">
+          A custom-engineered biomechanics ecosystem synchronizing dual 200&nbsp;fps cameras,
+          240&nbsp;fps Impact Vision, dual ESP32 ground-reaction force plates, markerless 3D body
+          and club triangulation, and autonomous forensic coaching — all locked to a single millisecond clock.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="heroPlayTrigger">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            Watch DPI 2026 Film
+          </button>
+          <a href="#explorer" class="btn btn-ghost">Explore Live 3D Swing</a>
+          <a href="#hardware" class="btn btn-ghost">Inspect Force Plate CAD</a>
+        </div>
+      </div>
+
+      <!-- Cinema Video Frame -->
+      <div class="cinema-shell reveal" id="cinemaShell">
+        <div class="cinema-chrome">
+          <div class="chrome-left">
+            <span class="rec-dot"></span>
+            <span class="mono">DPI_PROMO_2026.MP4</span>
+            <span class="sep">·</span>
+            <span class="mono muted">1080P · FULL-STACK SYSTEM OVERVIEW</span>
+          </div>
+          <div class="chrome-right mono muted">01:46</div>
+        </div>
+        <div class="video-stage">
+          <video
+            id="promoVideo"
+            controls
+            playsinline
+            preload="metadata"
+            poster="assets/promo-poster.jpg"
+          >
+            <source src="assets/dpi-promo-2026.mp4" type="video/mp4" />
+          </video>
+          <button type="button" class="video-overlay" id="videoOverlay" aria-label="Play DPI Promo Film">
+            <span class="play-ring">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <span class="overlay-label mono">PLAY DPI 2026 FILM · 1:46</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Telemetry Spec Strip -->
+      <div class="spec-strip reveal">
+        <div class="spec-item">
+          <span class="spec-num mono">200 <small>FPS</small></span>
+          <span class="spec-label">Dual Synchronized Optical Capture</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-num mono">240 <small>FPS</small></span>
+          <span class="spec-label">Zero-Copy Impact Vision Strike Audit</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-num mono">8 <small>CH</small></span>
+          <span class="spec-label">ESP32 + HX711 Dual Force Plates &amp; Mic</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-num mono">3D <small>P1→P8</small></span>
+          <span class="spec-label">Markerless Body &amp; Club Triangulation</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Stack Technology Showcase -->
+    <section class="section container" id="stack">
+      <div class="section-head reveal">
+        <span class="section-kicker mono">01 · THE FULL-STACK ARCHITECTURE</span>
+        <h2>Five Synchronized Streams.<br /><span class="muted-heading">Zero Black Boxes.</span></h2>
+        <p class="section-sub">
+          Every swing automatically triggers launch-monitor capture, high-speed face-on and down-the-line video,
+          240&nbsp;fps Impact Vision, dual-plate ground reaction forces, and 3D skeletal reconstruction —
+          unified inside one local biomechanics studio.
+        </p>
+      </div>
+
+      <div class="stack-grid">
+        <!-- Card 1: Dual 200 FPS & Telestrator (Featured wide) -->
+        <article class="tech-card tech-card-wide reveal">
+          <div class="tech-media lightbox-trigger" data-src="assets/tech/telestrator-200fps.jpg" data-caption="Dual 200 fps Synchronized Optical Capture & Live Biomechanical Telestrator">
+            <img src="assets/tech/telestrator-200fps.jpg" alt="200 fps down-the-line telestrator showing spine angle, head ceiling, tush line, and live left-foot pressure" loading="lazy" />
+            <span class="zoom-pill mono">CLICK TO INSPECT</span>
+          </div>
+          <div class="tech-body">
+            <div class="tech-meta">
+              <span class="tag tag-cyan mono">OPTICAL · 200 FPS</span>
+              <span class="mono muted">FACE-ON + DTL</span>
+            </div>
+            <h3>Dual 200&nbsp;fps Capture &amp; Live Telestrator</h3>
+            <p>
+              Synchronized global-shutter high-speed cameras lock onto address posture, head ceiling,
+              tush line, and outer lead-hip wall — paired frame-for-frame with real-time left/trail
+              force plate pressure badges from P1 through P8.
+            </p>
+            <ul class="tech-specs mono">
+              <li>Dual USB global-shutter 200 fps capture</li>
+              <li>Automated P1 / P4 / P6 / P7 phase locking</li>
+              <li>Real-time posture tilt &amp; pelvis slide vectors</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 2: 240 FPS Impact Vision -->
+        <article class="tech-card reveal">
+          <div class="tech-media lightbox-trigger" data-src="assets/tech/impact-vision-240fps.jpg" data-caption="240 fps Impact Vision — 2x Optical Sweet-Spot vs Outer-Toe Contact Audit">
+            <img src="assets/tech/impact-vision-240fps.jpg" alt="240 fps zoomed Impact Vision comparing center sweet-spot contact against outer-toe contact" loading="lazy" />
+            <span class="zoom-pill mono">ZOOM</span>
+          </div>
+          <div class="tech-body">
+            <div class="tech-meta">
+              <span class="tag tag-emerald mono">STRIKE AUDIT · 240 FPS</span>
+            </div>
+            <h3>240&nbsp;fps Impact Vision</h3>
+            <p>
+              Zero-copy optical extraction streams 18 frames across the ball-club collision at 240&nbsp;fps —
+              separating true center strikes, toe gear-effect hooks, and mat-drag fat shots with visual certainty.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3: Markerless 3D Body + Club -->
+        <article class="tech-card reveal">
+          <div class="tech-media lightbox-trigger" data-src="assets/tech/skeleton-3d-p8.jpg" data-caption="Dual-Camera Markerless 3D Body & Club Triangulation (Address → Impact → P8)">
+            <img src="assets/tech/skeleton-3d-p8.jpg" alt="Side-by-side 3D triangulated golf swing skeletons comparing straight iron laser vs toe hook" loading="lazy" />
+            <span class="zoom-pill mono">ZOOM</span>
+          </div>
+          <div class="tech-body">
+            <div class="tech-meta">
+              <span class="tag tag-gold mono">NEURAL 3D · 2 CAMERAS</span>
+            </div>
+            <h3>Markerless 3D Triangulation</h3>
+            <p>
+              Dual-camera 3D pose reconstruction and custom shaft/clubhead tracking triangulate the full
+              swing plane, kinematic sequence, hand path, and ground force vectors strictly through P8.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 4: ESP32 Dual Force Plates -->
+        <article class="tech-card reveal">
+          <div class="tech-media lightbox-trigger" data-src="assets/tech/force-plates-live.jpg" data-caption="DPI Live Studio — Real-Time Dual Force Plate CoP Heatmaps, Load Curves & Rapsodo Radar Sync">
+            <img src="assets/tech/force-plates-live.jpg" alt="DPI Live Studio force plate telemetry UI showing left/right load percentages, foot CoP heatmaps, and Rapsodo shot data" loading="lazy" />
+            <span class="zoom-pill mono">ZOOM</span>
+          </div>
+          <div class="tech-body">
+            <div class="tech-meta">
+              <span class="tag tag-amber mono">GROUND FORCE · ESP32</span>
+            </div>
+            <h3>Custom Dual Force Plates &amp; Impact Mic</h3>
+            <p>
+              Eight load cells across independent lead and trail decks stream live total load, lead/trail
+              split, toe/heel 2D CoP trace, and hardware-clocked acoustic impact detection with Rapsodo radar sync.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 5: DPI Agent Autonomous Analysis -->
+        <article class="tech-card reveal">
+          <div class="tech-media lightbox-trigger" data-src="assets/tech/telemetry-lag-3d.jpg" data-caption="DPI Agent — Automated 3D Wrist Lag, Trail Elbow & Kinematic Cascade Diagnostics">
+            <img src="assets/tech/telemetry-lag-3d.jpg" alt="3D wrist angle and trail elbow telemetry chart showing exact early release window between -90ms and -40ms" loading="lazy" />
+            <span class="zoom-pill mono">ZOOM</span>
+          </div>
+          <div class="tech-body">
+            <div class="tech-meta">
+              <span class="tag tag-crimson mono">DPI AGENT · FORENSICS</span>
+            </div>
+            <h3>Autonomous Biomechanics Agent</h3>
+            <p>
+              Clusters entire multi-club sessions into clean, toe, pull-draw, and low-spin fat populations,
+              maps millisecond joint-angle cascades, and renders narrated documentary breakdowns automatically.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive 3D Swing Explorer -->
+    <section class="section container" id="explorer">
+      <div class="section-head reveal">
+        <span class="section-kicker mono">02 · LIVE INTERACTIVE 3D STUDIO</span>
+        <h2>Orbit a Real Triangulated Swing.<br /><span class="muted-heading">Right in Your Browser.</span></h2>
+        <p class="section-sub">
+          Drag to orbit 360°, pinch or scroll to zoom, switch camera presets (Face-On, Down the Line, Top, Free),
+          and scrub frame-by-frame through a measured <strong>167&nbsp;yd 7-iron</strong> with synchronized lead/trail force plate vectors.
+        </p>
+      </div>
+
+      <div class="explorer-shell reveal">
+        <div class="explorer-bar">
+          <div class="chrome-left">
+            <span class="dot-live"></span>
+            <span class="mono">SWING 20261216_211331 · 7-IRON · 167 YD</span>
+          </div>
+          <div class="explorer-actions">
+            <a href="assets/dpi-swing-3d.usdz" rel="ar" class="btn btn-ghost btn-xs" title="Place this 3D swing in your room on iPhone/iPad">
+              <img src="assets/dpi-seal.png" alt="" style="display:none" />
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              View in AR (iOS)
+            </a>
+            <a href="demo-3d.html" target="_blank" rel="noopener" class="btn btn-ghost btn-xs">
+              Open Fullscreen ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="explorer-frame-wrap" id="explorerWrap">
+          <iframe
+            id="explorerIframe"
+            src="demo-3d.html"
+            title="DPI Interactive 3D Golf Swing Viewer"
+            loading="lazy"
+            allowfullscreen
+          ></iframe>
+          <div class="explorer-guard" id="explorerGuard">
+            <button type="button" class="btn btn-primary" id="activate3dBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18"/></svg>
+              Interact with 3D Swing
+            </button>
+            <span class="mono muted">Click to orbit, scrub &amp; switch cameras · Esc to release scroll</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hardware & R&D Gallery -->
+    <section class="section container" id="hardware">
+      <div class="section-head reveal">
+        <span class="section-kicker mono">03 · CUSTOM FORCE PLATE HARDWARE R&amp;D</span>
+        <h2>From Garage Prototype to<br /><span class="muted-heading">Machined Aluminum Pods.</span></h2>
+        <p class="section-sub">
+          Every force plate generation is engineered in-house for high stiffness, zero load-path shunting,
+          and repeatable 2D Center-of-Pressure precision across a 120–250&nbsp;lb golfer envelope.
+        </p>
+      </div>
+
+      <!-- Revision Tabs -->
+      <div class="hw-tabs reveal" role="tablist" aria-label="Force Plate Hardware Revisions">
+        <button type="button" class="hw-tab active" role="tab" aria-selected="true" data-tab="v3c">
+          <span class="tab-code mono">REV V3-C · LATEST</span>
+          <span class="tab-name">Circular Modular Aluminum Pod</span>
+        </button>
+        <button type="button" class="hw-tab" role="tab" aria-selected="false" data-tab="v2">
+          <span class="tab-code mono">REV V2</span>
+          <span class="tab-name">Steel Sandwich &amp; 3D-Printed Housing</span>
+        </button>
+        <button type="button" class="hw-tab" role="tab" aria-selected="false" data-tab="r1">
+          <span class="tab-code mono">PROTOTYPE R1 · LIVE</span>
+          <span class="tab-name">Working Plywood Baseline</span>
+        </button>
+      </div>
+
+      <!-- Tab Panel: V3-C -->
+      <div class="hw-panel active reveal" data-panel="v3c">
+        <div class="hw-hero-card">
+          <div class="hw-blueprint lightbox-trigger" data-src="assets/cad/v3-circular-sheet.png" data-caption="DPI Force Plate V3-C — Circular Modular Aluminum Pod Design Review Package (Rev A)">
+            <img src="assets/cad/v3-circular-sheet.png" alt="DPI Force Plate V3-C circular modular aluminum pod full engineering drawing sheet" loading="lazy" />
+            <span class="zoom-pill mono">OPEN FULL BLUEPRINT</span>
+          </div>
+          <div class="hw-details">
+            <div class="tech-meta">
+              <span class="tag tag-emerald mono">6061-T651 / MIC-6 CAST AL</span>
+              <span class="mono muted">REV A · MECH REVIEW</span>
+            </div>
+            <h3>Force Plate V3-C — Circular Modular Aluminum</h3>
+            <p>
+              Independent Ø16.00″ modular aluminum pods eliminate fixed link bars for infinitely variable stance
+              from 16.5″ wedges to 36″+ drivers. Radial 45° parallel-beam load cells sit between a
+              1/2″ MIC-6 / 6061-T651 top disc and 1/4″ base plate — 60% lighter and 17% stiffer than V2 steel.
+            </p>
+            <div class="metric-grid">
+              <div class="metric-box">
+                <span class="m-k mono">CENTER DEFLECTION @ 300 LB</span>
+                <span class="m-v mono">0.13 mm <small>(0.005″)</small></span>
+              </div>
+              <div class="metric-box">
+                <span class="m-k mono">NATURAL FREQUENCY (f₁)</span>
+                <span class="m-v mono">611 Hz</span>
+              </div>
+              <div class="metric-box">
+                <span class="m-k mono">POD WEIGHT</span>
+                <span class="m-v mono">~15 lb <small>(-60% vs V2)</small></span>
+              </div>
+              <div class="metric-box">
+                <span class="m-k mono">YIELD SAFETY FACTOR</span>
+                <span class="m-v mono">27.5× <small>(450 lb proof)</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hw-subgrid">
+          <figure class="cad-thumb lightbox-trigger" data-src="assets/cad/v3-circular-plan.png" data-caption="V3-C Plan View — X-Ray Through Top Plate, 4x Radial Load Cells & Floating Trim Ring">
+            <img src="assets/cad/v3-circular-plan.png" alt="V3-C circular force plate plan view CAD drawing" loading="lazy" />
+            <figcaption>
+              <span class="mono">PLAN VIEW · X-RAY</span>
+              <span class="muted">Ø15.00″ top disc · 4× radial 50–75 kg cells · 2.5 mm floating PETG/ASA air gap</span>
+            </figcaption>
+          </figure>
+          <figure class="cad-thumb lightbox-trigger" data-src="assets/cad/v3-circular-section.png" data-caption="V3-C Section A-A — Load Path, 1.0 mm M6 Overload Stops & 45.1 mm Total Deck Height">
+            <img src="assets/cad/v3-circular-section.png" alt="V3-C circular force plate cross-section CAD drawing" loading="lazy" />
+            <figcaption>
+              <span class="mono">SECTION A-A · LOAD PATH</span>
+              <span class="muted">45.1 mm total height · 1.0 mm nylon-tip overload stops · zero load shunting</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Tab Panel: V2 -->
+      <div class="hw-panel" data-panel="v2">
+        <div class="hw-hero-card">
+          <div class="hw-blueprint lightbox-trigger" data-src="assets/cad/v2-printed-parts.png" data-caption="Force Plate V2 — Custom 3D-Printed Floating Skirts, External Control Box, 8x HX711 Tray & TPU Mic Boot">
+            <img src="assets/cad/v2-printed-parts.png" alt="Force Plate V2 3D-printed enclosure parts including floating skirts, HX711 tray, control box, and TPU mic boot" loading="lazy" />
+            <span class="zoom-pill mono">OPEN FULL RENDER</span>
+          </div>
+          <div class="hw-details">
+            <div class="tech-meta">
+              <span class="tag tag-cyan mono">A36 STEEL + PETG / TPU</span>
+              <span class="mono muted">LINK-BAR ARCHITECTURE</span>
+            </div>
+            <h3>Force Plate V2 — Steel Sandwich &amp; Printed Skirts</h3>
+            <p>
+              Laser-cut 5/16″ top and 3/16″ base steel plates clamped steel-to-steel over 4 load cells per deck.
+              A 4-piece 3D-printed floating skirt wraps the perimeter with a 2.5&nbsp;mm clearance gap, routing
+              shielded GX16-10 pigtails to an external ESP32 + 8× HX711 control enclosure with a TPU acoustic mic mount.
+            </p>
+            <div class="metric-grid">
+              <div class="metric-box">
+                <span class="m-k mono">PLATE STACK</span>
+                <span class="m-v mono">5/16″ + 3/16″ <small>A36 Steel</small></span>
+              </div>
+              <div class="metric-box">
+                <span class="m-k mono">ADJUSTABLE STANCE</span>
+                <span class="m-v mono">21″ – 30″ <small>1″ pin grid</small></span>
+              </div>
+              <div class="metric-box">
+                <span class="m-k mono">ELECTRONICS BAY</span>
+                <span class="m-v mono">External <small>GX16-10</small></span>
+              </div>
+              <div class="metric-box">
+                <span class="m-k mono">NATURAL FREQUENCY</span>
+                <span class="m-v mono">409 Hz <small>0.16 mm @ 300 lb</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hw-subgrid">
+          <figure class="cad-thumb lightbox-trigger" data-src="assets/cad/v2-steel-plan.png" data-caption="Force Plate V2 Plan View — Twin Steel Link Bars & External Lead-Heel Control Box">
+            <img src="assets/cad/v2-steel-plan.png" alt="Force Plate V2 plan CAD drawing" loading="lazy" />
+            <figcaption>
+              <span class="mono">V2 PLAN VIEW</span>
+              <span class="muted">16″×14″ dual steel decks · twin link bars with 1″ drop-in stance notches</span>
+            </figcaption>
+          </figure>
+          <figure class="cad-thumb lightbox-trigger" data-src="assets/cad/v2-steel-section.png" data-caption="Force Plate V2 Section View — Steel-to-Steel Load Cell Clamping & Floating Skirt Clearance">
+            <img src="assets/cad/v2-steel-section.png" alt="Force Plate V2 section CAD drawing" loading="lazy" />
+            <figcaption>
+              <span class="mono">V2 SECTION VIEW</span>
+              <span class="muted">Pure steel-to-steel load path · 2.5 mm isolated skirt · recessed feet</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Tab Panel: R1 -->
+      <div class="hw-panel" data-panel="r1">
+        <div class="hw-hero-card">
+          <div class="hw-blueprint lightbox-trigger" data-src="assets/cad/prototype-r1-sheet.png" data-caption="Prototype R1 — Working Garage Baseline Blueprint (Dual 14x14 Plywood Decks, 8x Load Cells, ESP32 Hub)">
+            <img src="assets/cad/prototype-r1-sheet.png" alt="Prototype R1 plywood force plates CAD drawing" loading="lazy" />
+            <span class="zoom-pill mono">OPEN FULL BLUEPRINT</span>
+          </div>
+          <div class="hw-details">
+            <div class="tech-meta">
+              <span class="tag tag-gold mono">WORKING BASELINE · LIVE</span>
+              <span class="mono muted">250+ 3D SWINGS CAPTURED</span>
+            </div>
+            <h3>Prototype R1 — The Proof-of-Concept Workhorse</h3>
+            <p>
+              Built to validate the full DPI software, 200&nbsp;fps camera synchronization, and 3D biomechanics
+              pipeline in real garage sessions. Two 14″×14″×1″ decks with 8 recessed half-bridge load cells feed
+              4× HX711 amplifiers and a hardware-clocked ESP32 impact mic — capturing over 250 full-speed swings.
+            </p>
+            <div class="metric-grid">
+              <div class="metric-box">
+                <span class="m-k mono">DECK FOOTPRINT</span>
+                <span class="m-v mono">14″ × 14″ × 1″</span>
+              </div>
+              <div class="metric-box">
+                <span class="m-k mono">SENSOR ARRAY</span>
+                <span class="m-v mono">8× <small>Half-Bridge Cells</small></span>
+              </div>
+              <div class="metric-box">
+                <span class="m-k mono">MEASURED PEAK LOAD</span>
+                <span class="m-v mono">319 lb <small>157-swing audit</small></span>
+              </div>
+              <div class="metric-box">
+                <span class="m-k mono">IMPACT SYNC</span>
+                <span class="m-v mono">ESP32 HW <small>ms clock</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/dpi-seal.png" alt="Dan Performance Institute Seal" width="56" height="56" />
+        <div>
+          <div class="footer-title">DAN PERFORMANCE INSTITUTE</div>
+          <div class="footer-sub mono">MEASURED, NOT GUESSED · EST. 2026</div>
+        </div>
+      </div>
+      <div class="footer-right">
+        <span class="mono muted">danhuddleston.com</span>
+        <span class="sep">·</span>
+        <a href="#top" class="mono">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Blueprint / Image Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image">✕</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption mono" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
