@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dan Performance Institute — Measured, Not Guessed.</title>
-  <meta name="description" content="Full-stack golf biomechanics studio: dual 200 fps optical capture, 240 fps Impact Vision, custom ESP32 dual force plates, markerless 3D skeletal + club triangulation, and the autonomous DPI Agent." />
+  <meta name="description" content="Full-stack golf biomechanics studio: dual 120/200 fps optical capture, 240 fps Impact Vision, custom ESP32 dual force plates, 6,890-vertex sculpted 3D SMPL + club triangulation, and serverless Cloud NVIDIA GPU processing." />
 
   <!-- Open Graph / Social Card -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dpigolf.com/" />
   <meta property="og:title" content="Dan Performance Institute — Measured, Not Guessed." />
-  <meta property="og:description" content="Dual 200 fps capture, 240 fps Impact Vision, custom ESP32 dual force plates, markerless 3D kinematics, and autonomous forensic biomechanics." />
+  <meta property="og:description" content="Dual high-speed optical capture, 240 fps Impact Vision, custom ESP32 dual force plates, 6,890-vertex sculpted 3D kinematics, and serverless Cloud GPU 3D." />
   <meta property="og:image" content="https://dpigolf.com/assets/promo-poster.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#06090f" />
@@ -64,9 +64,9 @@
           <span class="serif-accent">Measured, Not Guessed.</span>
         </h1>
         <p class="hero-lead">
-          A custom-engineered biomechanics ecosystem synchronizing dual 200&nbsp;fps cameras,
-          240&nbsp;fps Impact Vision, dual ESP32 ground-reaction force plates, markerless 3D body
-          and club triangulation, and autonomous forensic coaching — all locked to a single millisecond clock.
+          A custom-engineered biomechanics ecosystem synchronizing dual high-speed global-shutter cameras,
+          240&nbsp;fps Impact Vision, custom ESP32 dual force plates, 6,890-vertex sculpted 3D body
+          and club-pose triangulation, and serverless Cloud NVIDIA GPU reconstruction — all locked to a single millisecond clock.
         </p>
         <div class="hero-actions">
           <button type="button" class="btn btn-primary" id="heroPlayTrigger">
@@ -87,7 +87,7 @@
             <span class="sep">·</span>
             <span class="mono muted">1080P · FULL-STACK SYSTEM OVERVIEW</span>
           </div>
-          <div class="chrome-right mono muted">01:46</div>
+          <div class="chrome-right mono muted">00:51</div>
         </div>
         <div class="video-stage">
           <video
@@ -103,7 +103,7 @@
             <span class="play-ring">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             </span>
-            <span class="overlay-label mono">PLAY DPI 2026 FILM · 1:46</span>
+            <span class="overlay-label mono">PLAY DPI 2026 FILM · 0:51</span>
           </button>
         </div>
       </div>
@@ -111,20 +111,20 @@
       <!-- Telemetry Spec Strip -->
       <div class="spec-strip reveal">
         <div class="spec-item">
-          <span class="spec-num mono">200 <small>FPS</small></span>
-          <span class="spec-label">Dual Synchronized Optical Capture</span>
+          <span class="spec-num mono">0.63 <small>PX</small></span>
+          <span class="spec-label">Sub-Pixel Dual Stereo Calibration</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-num mono">6,890 <small>VERT</small></span>
+          <span class="spec-label">Sculpted NLF v0.3.2 3D Golfer + Club</span>
         </div>
         <div class="spec-item">
           <span class="spec-num mono">240 <small>FPS</small></span>
-          <span class="spec-label">Zero-Copy Impact Vision Strike Audit</span>
+          <span class="spec-label">Zero-Copy Impact Vision + ESP32 GRF</span>
         </div>
         <div class="spec-item">
-          <span class="spec-num mono">8 <small>CH</small></span>
-          <span class="spec-label">ESP32 + HX711 Dual Force Plates &amp; Mic</span>
-        </div>
-        <div class="spec-item">
-          <span class="spec-num mono">3D <small>P1→P8</small></span>
-          <span class="spec-label">Markerless Body &amp; Club Triangulation</span>
+          <span class="spec-num mono">CLOUD <small>GPU</small></span>
+          <span class="spec-label">Serverless NVIDIA 3D Offload (0% Local)</span>
         </div>
       </div>
     </section>
@@ -169,8 +169,8 @@
 
         <!-- Card 2: 240 FPS Impact Vision -->
         <article class="tech-card reveal">
-          <div class="tech-media lightbox-trigger" data-src="assets/tech/impact-vision-240fps.jpg" data-caption="240 fps Impact Vision — 2x Optical Sweet-Spot vs Outer-Toe Contact Audit">
-            <img src="assets/tech/impact-vision-240fps.jpg" alt="240 fps zoomed Impact Vision comparing center sweet-spot contact against outer-toe contact" loading="lazy" />
+          <div class="tech-media lightbox-trigger" data-src="assets/tech/impact-vision-240fps.jpg" data-caption="240 fps Impact Vision — Real Dec 24 7-Iron Ball-Club Collision Sequence (4.17 ms/frame)">
+            <img src="assets/tech/impact-vision-240fps.jpg" alt="240 fps zoomed Impact Vision showing millisecond 7-iron ball-club contact from Dec 24 session" loading="lazy" />
             <span class="zoom-pill mono">ZOOM</span>
           </div>
           <div class="tech-body">
@@ -179,26 +179,26 @@
             </div>
             <h3>240&nbsp;fps Impact Vision</h3>
             <p>
-              Zero-copy optical extraction streams 18 frames across the ball-club collision at 240&nbsp;fps —
-              separating true center strikes, toe gear-effect hooks, and mat-drag fat shots with visual certainty.
+              Zero-copy optical extraction streams 18 frames across the ball-club collision at 240&nbsp;fps
+              (4.17&nbsp;ms/frame) — isolating face impact location, turf interaction, and ball compression with visual certainty.
             </p>
           </div>
         </article>
 
         <!-- Card 3: Markerless 3D Body + Club -->
         <article class="tech-card reveal">
-          <div class="tech-media lightbox-trigger" data-src="assets/tech/skeleton-3d-p8.jpg" data-caption="Dual-Camera Markerless 3D Body & Club Triangulation (Address → Impact → P8)">
-            <img src="assets/tech/skeleton-3d-p8.jpg" alt="Side-by-side 3D triangulated golf swing skeletons comparing straight iron laser vs toe hook" loading="lazy" />
+          <div class="tech-media lightbox-trigger" data-src="assets/tech/skeleton-3d-p8.jpg" data-caption="6,890-Vertex Sculpted NLF v0.3.2 Golfer, YOLO11 Club-Pose & Real-Time ESP32 Ground Force Vectors (0.63 px Stereo)">
+            <img src="assets/tech/skeleton-3d-p8.jpg" alt="Three-panel sculpted 3D golfer showing P4 Top, P6 Delivery, and P7 Impact with club arc and force plate arrows" loading="lazy" />
             <span class="zoom-pill mono">ZOOM</span>
           </div>
           <div class="tech-body">
             <div class="tech-meta">
-              <span class="tag tag-gold mono">NEURAL 3D · 2 CAMERAS</span>
+              <span class="tag tag-gold mono">NLF 3D · CLOUD NVIDIA GPU</span>
             </div>
-            <h3>Markerless 3D Triangulation</h3>
+            <h3>Sculpted 3D Mesh &amp; Cloud GPU Offload</h3>
             <p>
-              Dual-camera 3D pose reconstruction and custom shaft/clubhead tracking triangulate the full
-              swing plane, kinematic sequence, hand path, and ground force vectors strictly through P8.
+              Dual-camera NLF v0.3.2 reconstruction, arm-to-grip IK, and tape-free YOLO11 club-pose run on
+              serverless Cloud NVIDIA GPUs — delivering full 6,890-vertex studio 3D with zero local GPU load.
             </p>
           </div>
         </article>
@@ -245,10 +245,11 @@
     <section class="section container" id="explorer">
       <div class="section-head reveal">
         <span class="section-kicker mono">02 · LIVE INTERACTIVE 3D STUDIO</span>
-        <h2>Orbit a Real Triangulated Swing.<br /><span class="muted-heading">Right in Your Browser.</span></h2>
+        <h2>Orbit a Real Sculpted 3D Swing.<br /><span class="muted-heading">Right in Your Browser.</span></h2>
         <p class="section-sub">
-          Drag to orbit 360°, pinch or scroll to zoom, switch camera presets (Face-On, Down the Line, Top, Free),
-          and scrub frame-by-frame through a measured <strong>167&nbsp;yd 7-iron</strong> with synchronized lead/trail force plate vectors.
+          Drag to orbit 360°, pinch or scroll to zoom, toggle between two real Dec 24 calibrated 7-iron swings
+          (<strong>171&nbsp;yd · 275&nbsp;lb Peak GRF</strong> &amp; <strong>168&nbsp;yd · 1.37 Smash</strong>),
+          and scrub frame-by-frame across a 6,890-vertex NLF mesh with synchronized ESP32 force-plate vectors.
         </p>
       </div>
 
@@ -256,7 +257,7 @@
         <div class="explorer-bar">
           <div class="chrome-left">
             <span class="dot-live"></span>
-            <span class="mono">SWING 20261216_211331 · 7-IRON · 167 YD</span>
+            <span class="mono">DEC 24 SESSION · 7-IRON · 171 YD · 6,890-VERTEX NLF 3D</span>
           </div>
           <div class="explorer-actions">
             <a href="assets/dpi-swing-3d.usdz" rel="ar" class="btn btn-ghost btn-xs" title="Place this 3D swing in your room on iPhone/iPad">
