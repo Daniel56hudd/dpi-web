@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="110 110 780 780">
+      <defs>
+        <path id="topArc" d="M 188 500 A 312 312 0 1 1 812 500"/>
+        <path id="botArc" d="M 164 500 A 336 336 0 1 0 836 500"/>
+      </defs>
+      
+      <circle cx="500" cy="500" r="384" fill="#0E121B"/>
+      <circle cx="500" cy="500" r="378" fill="none" stroke="#F3EDE0" stroke-width="10"/>
+      <circle cx="500" cy="500" r="362" fill="none" stroke="#F3EDE0" stroke-width="2.5"/>
+      <circle cx="500" cy="500" r="272" fill="none" stroke="#F3EDE0" stroke-width="3.5"/>
+      <circle cx="500" cy="500" r="261" fill="none" stroke="#CC293D" stroke-width="2.2"/>
+
+      <text fill="#F3EDE0" font-family="Baskerville, 'Big Caslon', Georgia, serif" font-size="40" font-weight="700" letter-spacing="8.5">
+        <textPath href="#topArc" startOffset="50%" text-anchor="middle">DAN PERFORMANCE INSTITUTE</textPath>
+      </text>
+      <text fill="#CC293D" font-family="Baskerville, Georgia, serif" font-size="31" font-weight="700" letter-spacing="10">
+        <textPath href="#botArc" startOffset="50%" text-anchor="middle">EST.  2026</textPath>
+      </text>
+
+      <polygon points="184,500 194,491 204,500 194,509" fill="#CC293D"/>
+      <polygon points="796,500 806,491 816,500 806,509" fill="#CC293D"/>
+
+      
+        <g transform="translate(500,496) rotate(-38) scale(1.02,1.02)">
+          <rect x="-5.5" y="-142" width="11" height="62" rx="4.5" fill="#CC293D"/>
+          <line x1="-5" y1="-126" x2="5" y2="-122" stroke="#0E121B" stroke-width="1.4" opacity="0.65"/>
+          <line x1="-5" y1="-112" x2="5" y2="-108" stroke="#0E121B" stroke-width="1.4" opacity="0.65"/>
+          <line x1="-5" y1="-98" x2="5" y2="-94" stroke="#0E121B" stroke-width="1.4" opacity="0.65"/>
+          <polygon points="-3.2,-82 3.2,-82 2.4,104 -2.4,104" fill="#F3EDE0"/>
+          <rect x="-3.8" y="88" width="7.6" height="16" rx="1.5" fill="#F3EDE0"/>
+          <path d="M -3.5 103 L 3.5 103 L 4.5 118 C 12 119 32 114 44 110 C 50 108 54 114 52 122 C 49 132 32 139 10 138 C -2 138 -7 132 -5.5 120 Z" fill="#F3EDE0"/>
+          <line x1="12" y1="126" x2="38" y2="122" stroke="#0E121B" stroke-width="1.4" opacity="0.55" stroke-linecap="round"/>
+          <line x1="13" y1="131" x2="36" y2="128" stroke="#0E121B" stroke-width="1.4" opacity="0.55" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(500,496) rotate(38) scale(-1.02,1.02)">
+          <rect x="-5.5" y="-142" width="11" height="62" rx="4.5" fill="#CC293D"/>
+          <line x1="-5" y1="-126" x2="5" y2="-122" stroke="#0E121B" stroke-width="1.4" opacity="0.65"/>
+          <line x1="-5" y1="-112" x2="5" y2="-108" stroke="#0E121B" stroke-width="1.4" opacity="0.65"/>
+          <line x1="-5" y1="-98" x2="5" y2="-94" stroke="#0E121B" stroke-width="1.4" opacity="0.65"/>
+          <polygon points="-3.2,-82 3.2,-82 2.4,104 -2.4,104" fill="#F3EDE0"/>
+          <rect x="-3.8" y="88" width="7.6" height="16" rx="1.5" fill="#F3EDE0"/>
+          <path d="M -3.5 103 L 3.5 103 L 4.5 118 C 12 119 32 114 44 110 C 50 108 54 114 52 122 C 49 132 32 139 10 138 C -2 138 -7 132 -5.5 120 Z" fill="#F3EDE0"/>
+          <line x1="12" y1="126" x2="38" y2="122" stroke="#0E121B" stroke-width="1.4" opacity="0.55" stroke-linecap="round"/>
+          <line x1="13" y1="131" x2="36" y2="128" stroke="#0E121B" stroke-width="1.4" opacity="0.55" stroke-linecap="round"/>
+        </g>
+      
+    <g>
+      <ellipse cx="500" cy="578" rx="18" ry="4.5" fill="#F3EDE0" opacity="0.9"/>
+      <line x1="500" y1="318" x2="500" y2="578" stroke="#F3EDE0" stroke-width="4.4" stroke-linecap="round"/>
+      <circle cx="500" cy="315" r="5.4" fill="#F3EDE0"/>
+      <path d="M 502 322
+               C 532.2 314, 562.56 334, 592 333.12
+               C 559.8 346.56, 529.44 340.8, 502 360
+               Z" fill="#CC293D"/>
+    </g>
+
+      <text x="382" y="514" text-anchor="middle" fill="#F3EDE0" font-family="Baskerville, 'Big Caslon', Georgia, serif" font-size="66" font-weight="700">D</text>
+      <text x="618" y="514" text-anchor="middle" fill="#F3EDE0" font-family="Baskerville, 'Big Caslon', Georgia, serif" font-size="66" font-weight="700">I</text>
+      <text x="500" y="654" text-anchor="middle" fill="#F3EDE0" font-family="Baskerville, 'Big Caslon', Georgia, serif" font-size="66" font-weight="700">P</text>
+    </svg>

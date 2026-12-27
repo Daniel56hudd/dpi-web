@@ -327,15 +327,15 @@
       </div>
     </section>
 
-    <!-- Interactive 3D Swing Explorer -->
+    <!-- Interactive 3D Swing Explorer (5-Mode Motion Lab) -->
     <section class="section container" id="explorer">
       <div class="section-head reveal">
-        <span class="section-kicker mono">02 · LIVE INTERACTIVE 3D STUDIO</span>
-        <h2>Orbit a Real Sculpted 3D Swing.<br /><span class="muted-heading">Right in Your Browser.</span></h2>
+        <span class="section-kicker mono">02 · LIVE INTERACTIVE 5-MODE 3D MOTION LAB</span>
+        <h2>Orbit Every Swing, Ghost &amp; Force Plate.<br /><span class="muted-heading">Right in Your Browser.</span></h2>
         <p class="section-sub">
-          Drag to orbit 360°, pinch or scroll to zoom, toggle between two real Dec 24 calibrated 7-iron swings
-          (<strong>171&nbsp;yd · 275&nbsp;lb Peak GRF</strong> &amp; <strong>168&nbsp;yd · 1.37 Smash</strong>),
-          and scrub frame-by-frame across a 6,890-vertex NLF mesh with synchronized ESP32 force-plate vectors.
+          Switch live across all five interactive 3D modes: <strong>Swing</strong> (4 P4-corrected swings + 240&nbsp;fps Impact Camera),
+          <strong>Compare</strong> (Dec 21 vs. Dec 24 posture ghost with live spine-angle gauge), <strong>Ball Flight</strong>,
+          <strong>Full Bag</strong> (8 clubs · 207-shot dispersion), and <strong>Force Plates</strong> (exploded V3-C, V2 &amp; R1 assemblies).
         </p>
       </div>
 
@@ -343,7 +343,7 @@
         <div class="explorer-bar">
           <div class="chrome-left">
             <span class="dot-live"></span>
-            <span class="mono">DEC 24 SESSION · 7-IRON · 171 YD · 6,890-VERTEX NLF 3D</span>
+            <span class="mono">DPI MOTION LAB · 5 INTERACTIVE MODES · SWING · COMPARE · FLIGHT · BAG · V3-C CAD</span>
           </div>
           <div class="explorer-actions">
             <a href="assets/dpi-swing-3d.usdz" rel="ar" class="btn btn-ghost btn-xs" title="Place this 3D swing in your room on iPhone/iPad">
@@ -351,7 +351,10 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
               View in AR (iOS)
             </a>
-            <a href="demo-3d.html" target="_blank" rel="noopener" class="btn btn-ghost btn-xs">
+            <a href="demo-3d.html" target="_blank" rel="noopener" class="btn btn-ghost btn-xs" title="Open Mannequin + Wireframe SMPL Three.js viewer">
+              Mannequin Viewer ↗
+            </a>
+            <a href="motion-lab/" target="_blank" rel="noopener" class="btn btn-ghost btn-xs">
               Open Fullscreen ↗
             </a>
           </div>
@@ -360,17 +363,17 @@
         <div class="explorer-frame-wrap" id="explorerWrap">
           <iframe
             id="explorerIframe"
-            src="demo-3d.html"
-            title="DPI Interactive 3D Golf Swing Viewer"
+            src="motion-lab/"
+            title="DPI Interactive 5-Mode 3D Motion Lab"
             loading="lazy"
             allowfullscreen
           ></iframe>
           <div class="explorer-guard" id="explorerGuard">
             <button type="button" class="btn btn-primary" id="activate3dBtn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18M3 12h18"/></svg>
-              Interact with 3D Swing
+              Launch Interactive 3D Motion Lab
             </button>
-            <span class="mono muted">Click to orbit, scrub &amp; switch cameras · Esc to release scroll</span>
+            <span class="mono muted">Click to orbit, scrub &amp; switch all 5 modes · Esc to release scroll</span>
           </div>
         </div>
       </div>
