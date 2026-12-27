@@ -181,7 +181,7 @@ const SMPL_HEAD = { crown: 411, brow: 409, occiput: 457, lEar: 486, rEar: 3975 }
 const SMPL_FOOT_L = { heel: 3387, toe: 3216, outer: 3348, inner: 3350, sole: 3360 };
 const SMPL_FOOT_R = { heel: 6786, toe: 6618, outer: 6749, inner: 6750, sole: 6664 };
 
-// ── Renderer, Scene & GEARS Studio Lighting ──────────────────────────────
+// ── Renderer, Scene & Obsidian Motion Lab Lighting ───────────────────────
 const stageEl = document.getElementById('stage');
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
@@ -189,12 +189,12 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.06;
+renderer.toneMappingExposure = 1.12;
 stageEl.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#7b838f');
-scene.fog = new THREE.Fog('#aeb6c2', 10.5, 24);
+scene.background = new THREE.Color('#080b10');
+scene.fog = new THREE.Fog('#080b10', 9.5, 22);
 
 const pmrem = new THREE.PMREMGenerator(renderer);
 const roomEnv = new RoomEnvironment();
@@ -210,18 +210,18 @@ controls.maxPolarAngle = Math.PI * 0.495;
 controls.minDistance = 1.3;
 controls.maxDistance = 9.5;
 
-// GEARS architectural cyclorama backdrop dome
+// Obsidian Motion Lab architectural cyclorama backdrop dome
 {
   const c = document.createElement('canvas');
   c.width = 64; c.height = 512;
   const ctx = c.getContext('2d');
   const g = ctx.createLinearGradient(0, 0, 0, 512);
-  g.addColorStop(0.00, '#2c3138');
-  g.addColorStop(0.32, '#454b54');
-  g.addColorStop(0.47, '#6d747f');
-  g.addColorStop(0.54, '#bac1cb');
-  g.addColorStop(0.62, '#d4d9e0');
-  g.addColorStop(1.00, '#cfd4dc');
+  g.addColorStop(0.00, '#05080d');
+  g.addColorStop(0.32, '#0c121c');
+  g.addColorStop(0.49, '#192434');
+  g.addColorStop(0.56, '#131c29');
+  g.addColorStop(0.72, '#090d14');
+  g.addColorStop(1.00, '#06090e');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 64, 512);
   const tex = new THREE.CanvasTexture(c);
@@ -234,11 +234,11 @@ controls.maxDistance = 9.5;
   scene.add(dome);
 }
 
-// 3-point studio lighting with 2048px shadows
-scene.add(new THREE.AmbientLight('#eef2f8', 0.45));
-scene.add(new THREE.HemisphereLight('#f4f7fc', '#b6c0cc', 0.78));
-const keyLight = new THREE.DirectionalLight('#fffcf7', 2.05);
-keyLight.position.set(2.8, 6.4, 3.6);
+// Dramatic obsidian 3-point Motion Lab lighting (cool key + strong rim + subtle warm plate underglow)
+scene.add(new THREE.AmbientLight('#9fb8d8', 0.34));
+scene.add(new THREE.HemisphereLight('#d4e4f7', '#0e1622', 0.68));
+const keyLight = new THREE.DirectionalLight('#f4f8ff', 2.25);
+keyLight.position.set(2.6, 6.2, 3.8);
 keyLight.castShadow = true;
 keyLight.shadow.mapSize.set(2048, 2048);
 keyLight.shadow.camera.left = -2.6;
@@ -251,98 +251,125 @@ keyLight.shadow.bias = -0.0003;
 keyLight.shadow.normalBias = 0.015;
 scene.add(keyLight);
 
-const rimLight = new THREE.DirectionalLight('#cbe0ff', 0.85);
-rimLight.position.set(-3.4, 3.0, -2.6);
+const rimLight = new THREE.DirectionalLight('#7cc4ff', 1.55);
+rimLight.position.set(-3.4, 3.2, -2.8);
 scene.add(rimLight);
 
-// Seamless matte studio floor + woven PGA green turf hitting mat
+const goldFill = new THREE.PointLight('#ffb547', 0.45, 5.5);
+goldFill.position.set(0.35, 0.55, 0.35);
+scene.add(goldFill);
+
+// Obsidian precision telemetry radar floor + concentric protractor dial rings
 {
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(48, 48),
-    new THREE.MeshStandardMaterial({ color: '#d2d7df', roughness: 0.92, metalness: 0.0 })
+    new THREE.MeshStandardMaterial({ color: '#090d14', roughness: 0.88, metalness: 0.12 })
   );
   floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -0.002;
+  floor.position.y = -0.003;
   floor.receiveShadow = true;
   scene.add(floor);
 
+  const sz = 1024;
   const c = document.createElement('canvas');
-  c.width = 512; c.height = 512;
+  c.width = sz; c.height = sz;
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#3d6944';
-  ctx.fillRect(0, 0, 512, 512);
-  for (let y = 0; y < 512; y += 64) {
-    ctx.fillStyle = (y / 64) % 2 === 0 ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.025)';
-    ctx.fillRect(0, y, 512, 64);
-  }
-  let seed = 4219;
-  const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-  for (let i = 0; i < 22000; i++) {
-    ctx.fillStyle = rand() > 0.55 ? 'rgba(130,185,118,0.14)' : 'rgba(22,46,28,0.16)';
-    ctx.fillRect(rand() * 512, rand() * 512, 1.6, 2.2);
-  }
-  const turfTex = new THREE.CanvasTexture(c);
-  turfTex.wrapS = turfTex.wrapT = THREE.RepeatWrapping;
-  turfTex.repeat.set(3, 2);
-  turfTex.colorSpace = THREE.SRGBColorSpace;
-  turfTex.anisotropy = 4;
+  const cx = sz / 2, cy = sz / 2;
+  const m2px = sz / 6.4; // 6.4m x 6.4m telemetry pad
 
-  const matGroup = new THREE.Group();
-  matGroup.position.set(0, 0, 0.34);
-  const rim = new THREE.Mesh(
-    new THREE.BoxGeometry(2.76, 0.012, 1.88),
-    new THREE.MeshStandardMaterial({ color: '#252a32', roughness: 0.82, metalness: 0.08 })
-  );
-  rim.position.y = -0.002;
-  rim.receiveShadow = true;
-  matGroup.add(rim);
+  // Subtle radial pool of studio light under golfer
+  const radG = ctx.createRadialGradient(cx, cy, 10, cx, cy, sz * 0.46);
+  radG.addColorStop(0.0, 'rgba(72, 102, 134, 0.24)');
+  radG.addColorStop(0.5, 'rgba(38, 56, 78, 0.09)');
+  radG.addColorStop(1.0, 'rgba(8, 11, 16, 0.0)');
+  ctx.fillStyle = radG;
+  ctx.fillRect(0, 0, sz, sz);
 
-  const turf = new THREE.Mesh(
-    new THREE.PlaneGeometry(2.68, 1.80),
-    new THREE.MeshStandardMaterial({ map: turfTex, roughness: 0.92, metalness: 0.0 })
+  // Faint coordinate lattice (0.25m step)
+  ctx.lineWidth = 1;
+  for (let i = -12; i <= 12; i++) {
+    const off = i * 0.25 * m2px;
+    const alpha = Math.max(0.02, 0.11 * (1 - Math.abs(i) / 13));
+    ctx.strokeStyle = `rgba(165, 200, 237, ${alpha.toFixed(3)})`;
+    ctx.beginPath(); ctx.moveTo(cx + off, 0); ctx.lineTo(cx + off, sz); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, cy + off); ctx.lineTo(sz, cy + off); ctx.stroke();
+  }
+
+  // Concentric radar calibration rings
+  for (const [r, a] of [[0.77, 0.14], [1.02, 0.34], [1.06, 0.18], [1.54, 0.12], [2.2, 0.08]]) {
+    ctx.strokeStyle = `rgba(168, 198, 233, ${a})`;
+    ctx.lineWidth = r === 1.02 ? 1.4 : 1.0;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * m2px, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  // 120-tick precision protractor dial ring
+  ctx.strokeStyle = 'rgba(154, 185, 217, 0.36)';
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  for (let i = 0; i < 120; i++) {
+    const ang = (i * Math.PI * 2) / 120;
+    const r0 = (i % 10 === 0 ? 0.948 : i % 5 === 0 ? 0.976 : 0.996) * m2px;
+    const r1 = 1.02 * m2px;
+    ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+    ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+  }
+  ctx.stroke();
+
+  const radarTex = new THREE.CanvasTexture(c);
+  radarTex.colorSpace = THREE.SRGBColorSpace;
+  radarTex.anisotropy = 8;
+  const radarDisc = new THREE.Mesh(
+    new THREE.PlaneGeometry(6.4, 6.4),
+    new THREE.MeshBasicMaterial({ map: radarTex, transparent: true, depthWrite: false })
   );
-  turf.rotation.x = -Math.PI / 2;
-  turf.position.y = 0.0042;
-  turf.receiveShadow = true;
-  matGroup.add(turf);
-  scene.add(matGroup);
+  radarDisc.rotation.x = -Math.PI / 2;
+  radarDisc.position.set(0, 0.001, 0.18);
+  scene.add(radarDisc);
 }
 
-// Golf ball + target line group (updated per swing)
+// Golf ball + subtle glowing target line (updated per swing)
 const ballMesh = new THREE.Mesh(
   new THREE.SphereGeometry(BALL_RADIUS, 28, 20),
-  new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.25, metalness: 0.0, clearcoat: 0.7 })
+  new THREE.MeshPhysicalMaterial({ color: '#ffffff', emissive: '#ffdf86', emissiveIntensity: 0.12, roughness: 0.22, metalness: 0.0, clearcoat: 0.85 })
 );
 ballMesh.castShadow = true;
 scene.add(ballMesh);
 
-const targetLineMat = new THREE.LineBasicMaterial({ color: '#e8f0e9', transparent: true, opacity: 0.42 });
+const targetLineMat = new THREE.LineBasicMaterial({ color: '#d7e7ff', transparent: true, opacity: 0.34 });
 const targetLine = new THREE.Line(new THREE.BufferGeometry(), targetLineMat);
 scene.add(targetLine);
 
 const leftShoe = null;
 const rightShoe = null;
 
-// ── Sculpted SMPL Human Mesh ─────────────────────────────────────────────
+// ── Frosted Silver-Wireframe SMPL Human Mesh (1-click toggle) ────────────
 const bodyGeo = new THREE.BufferGeometry();
 const bodyMat = new THREE.MeshStandardMaterial({
-  vertexColors: true, roughness: 0.78, metalness: 0.05, envMapIntensity: 0.72,
+  vertexColors: true, roughness: 0.52, metalness: 0.16, envMapIntensity: 1.05,
 });
 const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
 bodyMesh.castShadow = true;
 bodyMesh.receiveShadow = true;
 scene.add(bodyMesh);
 
-// ── Sportsbox / GEARS-Style Articulated 3D Mannequin (2-Bone Arm IK to Club) ─
+const bodyWireMat = new THREE.MeshBasicMaterial({
+  color: '#dceeff', wireframe: true, transparent: true, opacity: 0.16, depthWrite: false,
+});
+const bodyWireMesh = new THREE.Mesh(bodyGeo, bodyWireMat);
+scene.add(bodyWireMesh);
+
+// ── Obsidian Motion Lab Articulated 3D Mannequin (2-Bone Arm IK to Club) ─
 const mannequinGroup = new THREE.Group();
 scene.add(mannequinGroup);
-const mMatBody = new THREE.MeshStandardMaterial({ color: '#1d314f', roughness: 0.64, metalness: 0.08 });
-const mMatJoint = new THREE.MeshStandardMaterial({ color: '#2e476b', roughness: 0.46, metalness: 0.16 });
-const mMatHead = new THREE.MeshStandardMaterial({ color: '#eef2f8', roughness: 0.54, metalness: 0.02 });
-const mMatGlove = new THREE.MeshStandardMaterial({ color: '#f5f8fc', roughness: 0.48, metalness: 0.02 });
-const mMatShoe = new THREE.MeshStandardMaterial({ color: '#132238', roughness: 0.70, metalness: 0.08 });
-const mMatSole = new THREE.MeshStandardMaterial({ color: '#e6ecf4', roughness: 0.58, metalness: 0.04 });
-const mMatCuff = new THREE.MeshStandardMaterial({ color: '#facc15', emissive: '#facc15', emissiveIntensity: 0.25, roughness: 0.36, metalness: 0.15 });
+const mMatBody = new THREE.MeshStandardMaterial({ color: '#3b4e68', roughness: 0.38, metalness: 0.32, envMapIntensity: 1.15 });
+const mMatJoint = new THREE.MeshStandardMaterial({ color: '#7b97ba', roughness: 0.28, metalness: 0.48, envMapIntensity: 1.25 });
+const mMatHead = new THREE.MeshStandardMaterial({ color: '#dce6f2', roughness: 0.36, metalness: 0.12, envMapIntensity: 1.1 });
+const mMatGlove = new THREE.MeshStandardMaterial({ color: '#f3f7fc', roughness: 0.38, metalness: 0.05 });
+const mMatShoe = new THREE.MeshStandardMaterial({ color: '#1b2636', roughness: 0.56, metalness: 0.18 });
+const mMatSole = new THREE.MeshStandardMaterial({ color: '#cbd8e8', roughness: 0.45, metalness: 0.12 });
+const mMatCuff = new THREE.MeshStandardMaterial({ color: '#ffb547', emissive: '#ffb547', emissiveIntensity: 0.65, roughness: 0.28, metalness: 0.2 });
 
 const mRib = new THREE.Group();
 {
@@ -704,36 +731,67 @@ function buildPlates(swing) {
   const plates = (swing.scene && swing.scene.plates) || [];
   plates.forEach(p => {
     const isLeft = p.id === 'left';
-    const col = new THREE.Color(isLeft ? '#38bdf8' : '#facc15');
+    const colHex = isLeft ? '#ffb547' : '#4cc9f0'; // Lead = Gold, Trail = Cyan (Obsidian Motion Lab)
+    const col = new THREE.Color(colHex);
     const deck = new THREE.Mesh(
-      new THREE.BoxGeometry(p.size[0], 0.026, p.size[1]),
-      new THREE.MeshStandardMaterial({ color: '#2a352f', roughness: 0.62, metalness: 0.18 })
+      new THREE.BoxGeometry(p.size[0], 0.028, p.size[1]),
+      new THREE.MeshStandardMaterial({ color: '#111824', roughness: 0.55, metalness: 0.28 })
     );
     deck.position.set(p.center[0], 0.015, p.center[2]);
     deck.receiveShadow = deck.castShadow = true;
     plateGroup.add(deck);
 
+    // Subtle sensor dot-matrix texture on top of each obsidian force plate
+    const dc = document.createElement('canvas');
+    dc.width = 256; dc.height = 256;
+    const dctx = dc.getContext('2d');
+    dctx.fillStyle = '#141e2c';
+    dctx.fillRect(0, 0, 256, 256);
+    dctx.fillStyle = colHex;
+    dctx.globalAlpha = 0.32;
+    for (let gx = 20; gx <= 236; gx += 18) {
+      for (let gy = 20; gy <= 236; gy += 18) {
+        dctx.beginPath(); dctx.arc(gx, gy, 1.5, 0, Math.PI * 2); dctx.fill();
+      }
+    }
+    const dotTex = new THREE.CanvasTexture(dc);
+    dotTex.colorSpace = THREE.SRGBColorSpace;
+
     const glowMat = new THREE.MeshStandardMaterial({
-      color: '#33543b', emissive: col, emissiveIntensity: 0.14, roughness: 0.78, metalness: 0.08, transparent: true, opacity: 0.94,
+      map: dotTex, emissive: col, emissiveIntensity: 0.16, roughness: 0.65, metalness: 0.12, transparent: true, opacity: 0.96,
     });
-    const top = new THREE.Mesh(new THREE.PlaneGeometry(p.size[0] - 0.018, p.size[1] - 0.018), glowMat);
+    const top = new THREE.Mesh(new THREE.PlaneGeometry(p.size[0] - 0.014, p.size[1] - 0.014), glowMat);
     top.rotation.x = -Math.PI / 2;
-    top.position.set(p.center[0], PLATE_TOP_Y - 0.001, p.center[2]);
+    top.position.set(p.center[0], PLATE_TOP_Y - 0.0005, p.center[2]);
     top.receiveShadow = true;
     plateGroup.add(top);
 
+    // Luminous glowing perimeter neon frame
+    const hw = p.size[0] * 0.5, hd = p.size[1] * 0.5, yRim = PLATE_TOP_Y + 0.0012;
+    const rimPts = [
+      new THREE.Vector3(p.center[0] - hw, yRim, p.center[2] - hd),
+      new THREE.Vector3(p.center[0] + hw, yRim, p.center[2] - hd),
+      new THREE.Vector3(p.center[0] + hw, yRim, p.center[2] + hd),
+      new THREE.Vector3(p.center[0] - hw, yRim, p.center[2] + hd),
+    ];
+    const rimLoop = new THREE.LineLoop(
+      new THREE.BufferGeometry().setFromPoints(rimPts),
+      new THREE.LineBasicMaterial({ color: col })
+    );
+    plateGroup.add(rimLoop);
+
     const arrow = new THREE.Group();
     const shaft = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.0105, 0.0105, 1, 14),
-      new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.85, roughness: 0.3, metalness: 0.2 })
+      new THREE.CylinderGeometry(0.010, 0.010, 1, 14),
+      new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.15, roughness: 0.25, metalness: 0.15 })
     );
     const head = new THREE.Mesh(
-      new THREE.ConeGeometry(0.029, 0.092, 20),
-      new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.95, roughness: 0.25, metalness: 0.2 })
+      new THREE.ConeGeometry(0.028, 0.090, 20),
+      new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.25, roughness: 0.2, metalness: 0.15 })
     );
     const ring = new THREE.Mesh(
-      new THREE.RingGeometry(0.036, 0.048, 28),
-      new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.8, side: THREE.DoubleSide })
+      new THREE.RingGeometry(0.036, 0.050, 28),
+      new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.85, side: THREE.DoubleSide })
     );
     ring.rotation.x = -Math.PI / 2;
     ring.position.y = 0.002;
@@ -838,8 +896,10 @@ function placeCyl(mesh, a, b) {
 function buildClubTrail(swing) {
   if (clubTrailObj) {
     scene.remove(clubTrailObj);
-    clubTrailObj.geometry.dispose();
-    clubTrailObj.material.dispose();
+    clubTrailObj.traverse(o => {
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) o.material.dispose();
+    });
     clubTrailObj = null;
   }
   const club = swing.club3d;
@@ -848,37 +908,41 @@ function buildClubTrail(swing) {
   const evFin = (swing.events || []).find(e => e.id === 'finish')?.t ?? tEnd;
   const evImp = (swing.events || []).find(e => e.id === 'impact')?.t ?? (tEnd * 0.6);
   const evTop = (swing.events || []).find(e => e.id === 'top')?.t ?? (evImp - 0.35);
-  const pts = [], cols = [];
-  const cBack = new THREE.Color('#94a3b8');
-  const cDown = new THREE.Color('#38bdf8');
-  const cFollow = new THREE.Color('#34d399');
+
+  const backPts = [], downPts = [];
   for (let i = 0; i < club.head.length; i++) {
     const h = club.head[i], t = club.times[i];
     if (!h || t < Math.max(tStart, evTake - 0.04) || t > Math.min(tEnd, evFin + 0.04)) continue;
-    pts.push(new THREE.Vector3(h[0], h[1], h[2]));
-    const col = t < evTop ? cBack : (t <= evImp + 0.04 ? cDown : cFollow);
-    cols.push(col.r, col.g, col.b);
+    const pt = new THREE.Vector3(h[0], h[1], h[2]);
+    if (t <= evTop + 0.015) backPts.push(pt);
+    if (t >= evTop - 0.015) downPts.push(pt);
   }
-  if (pts.length < 4) return;
-  const curve = new THREE.CatmullRomCurve3(pts);
-  const segs = Math.min(260, pts.length * 2);
-  const tubeGeo = new THREE.TubeGeometry(curve, segs, 0.0065, 8, false);
-  const count = tubeGeo.attributes.position.count;
-  const vCols = new Float32Array(count * 3);
-  const ringVerts = 9;
-  for (let s = 0; s <= segs; s++) {
-    const idx = Math.min(pts.length - 1, Math.floor((s / segs) * (pts.length - 1)));
-    const r = cols[idx * 3], g = cols[idx * 3 + 1], b = cols[idx * 3 + 2];
-    for (let k = 0; k < ringVerts; k++) {
-      const vi = (s * ringVerts + k) * 3;
-      if (vi + 2 < vCols.length) { vCols[vi] = r; vCols[vi + 1] = g; vCols[vi + 2] = b; }
-    }
+  const grp = new THREE.Group();
+  if (backPts.length >= 3) {
+    const cBack = new THREE.CatmullRomCurve3(backPts);
+    const backTube = new THREE.Mesh(
+      new THREE.TubeGeometry(cBack, Math.min(140, backPts.length * 2), 0.0032, 8, false),
+      new THREE.MeshBasicMaterial({ color: '#9fb8d6', transparent: true, opacity: 0.38 })
+    );
+    grp.add(backTube);
   }
-  tubeGeo.setAttribute('color', new THREE.BufferAttribute(vCols, 3));
-  clubTrailObj = new THREE.Mesh(
-    tubeGeo,
-    new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.72 })
-  );
+  if (downPts.length >= 3) {
+    const cDown = new THREE.CatmullRomCurve3(downPts);
+    const segs = Math.min(240, downPts.length * 2);
+    // Bright luminous gold core + additive outer bloom halo
+    const core = new THREE.Mesh(
+      new THREE.TubeGeometry(cDown, segs, 0.0052, 8, false),
+      new THREE.MeshBasicMaterial({ color: '#ffe8a5', transparent: true, opacity: 0.95 })
+    );
+    const glow = new THREE.Mesh(
+      new THREE.TubeGeometry(cDown, segs, 0.0165, 8, false),
+      new THREE.MeshBasicMaterial({
+        color: '#ffb547', transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false,
+      })
+    );
+    grp.add(glow, core);
+  }
+  clubTrailObj = grp;
   clubTrailObj.visible = layers.arc;
   scene.add(clubTrailObj);
 }
@@ -929,10 +993,10 @@ async function loadSwing(sid) {
     bodyGeo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
 
     const colArr = new Float32Array(nV * 3);
-    const cSuit = new THREE.Color('#132740');
-    const cFace = new THREE.Color('#7fa0c4');
-    const cHands = new THREE.Color('#95b5d8');
-    const cShoe = new THREE.Color('#0f1f33');
+    const cSuit = new THREE.Color('#7f93ab');
+    const cFace = new THREE.Color('#b6c8dc');
+    const cHands = new THREE.Color('#c7d7e8');
+    const cShoe = new THREE.Color('#3b4a5e');
     for (let i = 0; i < nV; i++) {
       const r = smplRegions && i < smplRegions.length ? smplRegions[i] : 0;
       const c = (r === 1 || r === 4) ? cFace : r === 2 ? cHands : r === 3 ? cShoe : cSuit;
@@ -1019,6 +1083,7 @@ function updateFrame(t) {
   const clForIK = sampleClub(activeSwing.club3d, t);
   const useMannequin = avatarMode === 'mannequin' && !!kpNow;
   bodyMesh.visible = !useMannequin;
+  bodyWireMesh.visible = !useMannequin;
   mannequinGroup.visible = useMannequin;
   if (useMannequin) {
     if (!mArmLens._sid || mArmLens._sid !== activeSwing.id) {

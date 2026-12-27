@@ -1,10 +1,55 @@
 // DPI Website Interactions — Dan Performance Institute
 
 (() => {
-  // 1. Hero Cinema Promo Video Overlay
+  // 1. Hero Cinema Promo Video Overlay + Motion Lab / Full-Stack Reel Switcher
   const video = document.getElementById("promoVideo");
   const overlay = document.getElementById("videoOverlay");
+  const overlayLabel = document.getElementById("videoOverlayLabel");
   const heroTrigger = document.getElementById("heroPlayTrigger");
+  const fileLabel = document.getElementById("cinemaFileLabel");
+  const descLabel = document.getElementById("cinemaDescLabel");
+  const reelBtns = document.querySelectorAll(".cinema-reel-btn");
+
+  const REELS = {
+    motion: {
+      src: "assets/video/dpi-motion-lab.mp4",
+      poster: "assets/video/dpi-motion-lab-poster.jpg",
+      file: "DPI_MOTION_LAB_2026.MP4",
+      desc: "1080P · EXPLODED PLATES · 3D SWING · BALL FLIGHT",
+      overlay: "PLAY DPI MOTION LAB REEL · 1080P",
+    },
+    promo: {
+      src: "assets/dpi-promo-2026.mp4",
+      poster: "assets/promo-poster.jpg",
+      file: "DPI_PROMO_2026.MP4",
+      desc: "1080P · FULL-STACK SYSTEM OVERVIEW",
+      overlay: "PLAY DPI 2026 FILM · 0:54",
+    },
+  };
+
+  reelBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.reel;
+      const cfg = REELS[key];
+      if (!cfg || !video) return;
+      reelBtns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.style.borderColor = on ? "rgba(255,213,74,0.45)" : "";
+        b.style.color = on ? "#ffd54a" : "";
+      });
+      video.pause();
+      video.poster = cfg.poster;
+      const srcEl = video.querySelector("source");
+      if (srcEl) srcEl.src = cfg.src;
+      video.src = cfg.src;
+      video.load();
+      if (fileLabel) fileLabel.textContent = cfg.file;
+      if (descLabel) descLabel.textContent = cfg.desc;
+      if (overlayLabel) overlayLabel.textContent = cfg.overlay;
+      overlay?.classList.remove("hidden");
+    });
+  });
 
   const startPromo = () => {
     if (!video) return;

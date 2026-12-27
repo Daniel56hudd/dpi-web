@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://dpigolf.com/" />
   <meta property="og:title" content="Dan Performance Institute — Measured, Not Guessed." />
   <meta property="og:description" content="Dual high-speed optical capture, 240 fps Impact Vision, custom ESP32 dual force plates, 6,890-vertex sculpted 3D kinematics, and serverless Cloud GPU 3D." />
-  <meta property="og:image" content="https://dpigolf.com/assets/promo-poster.jpg" />
+  <meta property="og:image" content="https://dpigolf.com/assets/video/dpi-motion-lab-poster.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#06090f" />
 
@@ -71,23 +71,26 @@
         <div class="hero-actions">
           <button type="button" class="btn btn-primary" id="heroPlayTrigger">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            Watch DPI 2026 Film
+            Watch Motion Lab Reel
           </button>
           <a href="#explorer" class="btn btn-ghost">Explore Live 3D Swing</a>
           <a href="#hardware" class="btn btn-ghost">Inspect Force Plate CAD</a>
         </div>
       </div>
 
-      <!-- Cinema Video Frame -->
+      <!-- Cinema Video Frame (Motion Lab 3D Reel + Full-Stack Film Switcher) -->
       <div class="cinema-shell reveal" id="cinemaShell">
         <div class="cinema-chrome">
           <div class="chrome-left">
             <span class="rec-dot"></span>
-            <span class="mono">DPI_PROMO_2026.MP4</span>
+            <span class="mono" id="cinemaFileLabel">DPI_MOTION_LAB_2026.MP4</span>
             <span class="sep">·</span>
-            <span class="mono muted">1080P · FULL-STACK SYSTEM OVERVIEW</span>
+            <span class="mono muted" id="cinemaDescLabel">1080P · EXPLODED PLATES · 3D SWING · BALL FLIGHT</span>
           </div>
-          <div class="chrome-right mono muted">00:54</div>
+          <div class="chrome-right" style="display:flex;align-items:center;gap:6px;">
+            <button type="button" class="btn btn-ghost btn-xs cinema-reel-btn active" data-reel="motion" style="padding:4px 10px;font-size:11px;border-color:rgba(255,213,74,0.45);color:#ffd54a;">Motion Lab 3D</button>
+            <button type="button" class="btn btn-ghost btn-xs cinema-reel-btn" data-reel="promo" style="padding:4px 10px;font-size:11px;">System Film (0:54)</button>
+          </div>
         </div>
         <div class="video-stage">
           <video
@@ -95,15 +98,15 @@
             controls
             playsinline
             preload="metadata"
-            poster="assets/promo-poster.jpg"
+            poster="assets/video/dpi-motion-lab-poster.jpg"
           >
-            <source src="assets/dpi-promo-2026.mp4" type="video/mp4" />
+            <source src="assets/video/dpi-motion-lab.mp4" type="video/mp4" />
           </video>
-          <button type="button" class="video-overlay" id="videoOverlay" aria-label="Play DPI Promo Film">
+          <button type="button" class="video-overlay" id="videoOverlay" aria-label="Play DPI Motion Lab 3D Reel">
             <span class="play-ring">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             </span>
-            <span class="overlay-label mono">PLAY DPI 2026 FILM · 0:54</span>
+            <span class="overlay-label mono" id="videoOverlayLabel">PLAY DPI MOTION LAB REEL · 1080P</span>
           </button>
         </div>
       </div>
@@ -236,6 +239,38 @@
               Clusters entire multi-club sessions into clean, toe, pull-draw, and low-spin fat populations,
               maps millisecond joint-angle cascades, and renders narrated documentary breakdowns automatically.
             </p>
+          </div>
+        </article>
+
+        <!-- Card 6: Live Motion Lab Loop & 3D Ball Flight (Featured wide bottom) -->
+        <article class="tech-card tech-card-wide reveal">
+          <div class="tech-media" style="background:#080b10;">
+            <video
+              src="assets/video/dpi-web-loop.mp4"
+              poster="assets/video/dpi-motion-lab-poster.jpg"
+              autoplay
+              loop
+              muted
+              playsinline
+              style="width:100%;height:100%;object-fit:cover;display:block;"
+            ></video>
+          </div>
+          <div class="tech-body">
+            <div class="tech-meta">
+              <span class="tag tag-gold mono">MOTION LAB · LIVE 3D LOOP</span>
+              <span class="mono muted">0.04 YD FLIGHT SYNC</span>
+            </div>
+            <h3>Obsidian 3D Swing &amp; Calibrated Ball Flight</h3>
+            <p>
+              Every captured swing fuses dual-camera 3D kinematics, glowing clubhead delivery arcs,
+              live ESP32 force-plate weight distribution, and launch-monitor 3D ball flight verified to
+              within 0.04&nbsp;yards of measured carry.
+            </p>
+            <ul class="tech-specs mono">
+              <li>170.4 yd carry · 31.5 yd apex · 5,553 rpm verified flight</li>
+              <li>Real-time Trail / Lead lb split locked to impact ms</li>
+              <li>Toggle between 2-Bone-IK Mannequin &amp; Wireframe SMPL</li>
+            </ul>
           </div>
         </article>
       </div>
@@ -468,6 +503,23 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <div class="hw-subgrid">
+          <figure class="cad-thumb lightbox-trigger" data-src="assets/tech/hardware-exploded-r1.jpg" data-caption="Prototype R1 3D Exploded Sensor Assembly — Dual 14-Inch Decks, 8x Load Cells, 4x HX711 & ESP32 Hub">
+            <img src="assets/tech/hardware-exploded-r1.jpg" alt="Exploded 3D render of Prototype R1 dual force plate sensor assembly" loading="lazy" />
+            <figcaption>
+              <span class="mono">3D EXPLODED ASSEMBLY · R1</span>
+              <span class="muted">8 recessed half-bridge load cells · 4× HX711 amps · central ESP32 wiring bus</span>
+            </figcaption>
+          </figure>
+          <figure class="cad-thumb lightbox-trigger" data-src="assets/tech/ball-flight-3d.jpg" data-caption="Measured 3D Ball Flight Trajectory — 170.4 yd Carry, 31.5 yd Apex, 17.8° Launch, 5,553 rpm Spin">
+            <img src="assets/tech/ball-flight-3d.jpg" alt="3D glowing gold golf ball flight trajectory over dark telemetry grid" loading="lazy" />
+            <figcaption>
+              <span class="mono">3D BALL FLIGHT · 0.04 YD SYNC</span>
+              <span class="muted">170.4 yd carry · 31.5 yd apex · matched directly to launch-monitor radar</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
