@@ -18,6 +18,27 @@
       desc: "1080P · EXPLODED PLATES · 3D SWING · BALL FLIGHT",
       overlay: "PLAY DPI MOTION LAB REEL · 1080P",
     },
+    v3c: {
+      src: "assets/video/dpi-v3c-keynote.mp4",
+      poster: "assets/video/dpi-v3c-keynote-poster.jpg",
+      file: "DPI_FORCE_PLATE_V3C_KEYNOTE.MP4",
+      desc: "1080P · CIRCULAR MODULAR ALUMINUM POD EXPLODED REVEAL",
+      overlay: "PLAY FORCE PLATE V3-C KEYNOTE · 0:15",
+    },
+    ghost: {
+      src: "assets/video/dpi-posture-ghost.mp4",
+      poster: "assets/video/dpi-posture-ghost-poster.jpg",
+      file: "DPI_BEFORE_AFTER_POSTURE_GHOST.MP4",
+      desc: "1080P · DEC 21 VS DEC 24 · -5.6° LOSS OF POSTURE",
+      overlay: "PLAY BEFORE / AFTER POSTURE GHOST",
+    },
+    bag: {
+      src: "assets/video/dpi-full-bag-flight.mp4",
+      poster: "assets/video/dpi-full-bag-flight-poster.jpg",
+      file: "DPI_FULL_BAG_3D_FLIGHT.MP4",
+      desc: "1080P · 8 CLUBS (4i → LW) · 207 MEASURED SHOTS",
+      overlay: "PLAY FULL-BAG 3D BALL FLIGHT",
+    },
     promo: {
       src: "assets/dpi-promo-2026.mp4",
       poster: "assets/promo-poster.jpg",
