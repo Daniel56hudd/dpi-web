@@ -161,6 +161,7 @@
     </div>
     <div class="btn-group" id="event-bar"></div>
     <div class="btn-group" id="layer-bar">
+      <button class="pill-btn on" id="btn-avatar" title="Switch between Articulated Mannequin and SMPL Skin Mesh">Mannequin</button>
       <button class="pill-btn on" data-layer="club">Club</button>
       <button class="pill-btn on" data-layer="arc">Club Trail</button>
       <button class="pill-btn on" data-layer="force">GRF Vectors</button>
@@ -373,6 +374,333 @@ const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
 bodyMesh.castShadow = true;
 bodyMesh.receiveShadow = true;
 scene.add(bodyMesh);
+
+// ── Sportsbox / GEARS-Style Articulated 3D Mannequin (2-Bone Arm IK to Club) ─
+const mannequinGroup = new THREE.Group();
+scene.add(mannequinGroup);
+const mMatBody = new THREE.MeshStandardMaterial({ color: '#1d314f', roughness: 0.64, metalness: 0.08 });
+const mMatJoint = new THREE.MeshStandardMaterial({ color: '#2e476b', roughness: 0.46, metalness: 0.16 });
+const mMatHead = new THREE.MeshStandardMaterial({ color: '#eef2f8', roughness: 0.54, metalness: 0.02 });
+const mMatGlove = new THREE.MeshStandardMaterial({ color: '#f5f8fc', roughness: 0.48, metalness: 0.02 });
+const mMatShoe = new THREE.MeshStandardMaterial({ color: '#132238', roughness: 0.70, metalness: 0.08 });
+const mMatSole = new THREE.MeshStandardMaterial({ color: '#e6ecf4', roughness: 0.58, metalness: 0.04 });
+const mMatCuff = new THREE.MeshStandardMaterial({ color: '#facc15', emissive: '#facc15', emissiveIntensity: 0.25, roughness: 0.36, metalness: 0.15 });
+
+const mRib = new THREE.Group();
+{
+  const chest = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.72, 1, 22), mMatBody);
+  chest.scale.set(0.56, 0.52, 0.112); chest.castShadow = chest.receiveShadow = true;
+  const yoke = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), mMatBody);
+  yoke.position.set(0, 0.25, 0); yoke.scale.set(0.54, 0.13, 0.105); yoke.castShadow = true;
+  mRib.add(chest, yoke);
+  mannequinGroup.add(mRib);
+}
+const mAbd = new THREE.Group();
+{
+  const mid = new THREE.Mesh(new THREE.CylinderGeometry(0.94, 0.88, 1, 20), mMatBody);
+  mid.scale.set(0.42, 0.42, 0.095); mid.castShadow = true;
+  mAbd.add(mid);
+  mannequinGroup.add(mAbd);
+}
+const mPelvis = new THREE.Group();
+{
+  const pTop = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.84, 1, 20), mMatBody);
+  pTop.scale.set(0.58, 0.145, 0.098); pTop.castShadow = pTop.receiveShadow = true;
+  const pBot = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 10, 0, Math.PI * 2, Math.PI * 0.45, Math.PI * 0.55), mMatBody);
+  pBot.position.set(0, -0.068, 0); pBot.scale.set(0.50, 0.055, 0.088); pBot.castShadow = true;
+  mPelvis.add(pTop, pBot);
+  mannequinGroup.add(mPelvis);
+}
+const mNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.052, 1, 14), mMatBody);
+mNeck.castShadow = true; mannequinGroup.add(mNeck);
+
+const mHeadGroup = new THREE.Group();
+{
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.095, 26, 20), mMatHead);
+  skull.scale.set(0.88, 1.04, 0.96); skull.castShadow = true;
+  mHeadGroup.add(skull);
+  mannequinGroup.add(mHeadGroup);
+}
+const M_LIMBS = [
+  { a: 5, b: 7, rA: 0.047, rB: 0.035 },
+  { a: 6, b: 8, rA: 0.047, rB: 0.035 },
+  { a: 7, b: 9, rA: 0.034, rB: 0.024 },
+  { a: 8, b: 10, rA: 0.034, rB: 0.024 },
+  { a: 11, b: 13, rA: 0.071, rB: 0.049 },
+  { a: 12, b: 14, rA: 0.071, rB: 0.049 },
+  { a: 13, b: 15, rA: 0.047, rB: 0.032 },
+  { a: 14, b: 16, rA: 0.047, rB: 0.032 },
+];
+const mLimbMeshes = M_LIMBS.map(s => {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(s.rB, s.rA, 1, 18), mMatBody);
+  m.castShadow = true; mannequinGroup.add(m); return m;
+});
+const M_CAPS = [
+  { idx: 5, r: 0.048 }, { idx: 6, r: 0.048 },
+  { idx: 7, r: 0.034 }, { idx: 8, r: 0.034 },
+  { idx: 9, r: 0.024 }, { idx: 10, r: 0.024 },
+  { idx: 11, r: 0.062 }, { idx: 12, r: 0.062 },
+  { idx: 13, r: 0.048 }, { idx: 14, r: 0.048 },
+  { idx: 15, r: 0.033 }, { idx: 16, r: 0.033 },
+];
+const mCapMeshes = M_CAPS.map(c => {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(c.r, 18, 14), mMatJoint);
+  m.castShadow = true; mannequinGroup.add(m); return m;
+});
+const mLeadCuff = new THREE.Mesh(new THREE.CylinderGeometry(0.027, 0.0285, 1, 16), mMatCuff);
+mLeadCuff.castShadow = true; mannequinGroup.add(mLeadCuff);
+const mLHand = new THREE.Mesh(new THREE.CapsuleGeometry(0.027, 0.042, 8, 14), mMatGlove);
+const mRHand = new THREE.Mesh(new THREE.CapsuleGeometry(0.027, 0.042, 8, 14), mMatGlove);
+mLHand.castShadow = mRHand.castShadow = true;
+mannequinGroup.add(mLHand, mRHand);
+
+function makeMannequinShoe() {
+  const g = new THREE.Group();
+  const sole = new THREE.Mesh(new THREE.BoxGeometry(0.092, 0.018, 0.262), mMatSole);
+  sole.position.set(0, 0.009, 0.022); sole.castShadow = sole.receiveShadow = true;
+  const upper = new THREE.Mesh(new THREE.BoxGeometry(0.086, 0.050, 0.165), mMatShoe);
+  upper.position.set(0, 0.036, -0.015); upper.castShadow = true;
+  const toe = new THREE.Mesh(new THREE.BoxGeometry(0.082, 0.036, 0.120), mMatShoe);
+  toe.position.set(0, 0.025, 0.086); toe.castShadow = true;
+  g.add(sole, upper, toe);
+  mannequinGroup.add(g);
+  return g;
+}
+const mLShoe = makeMannequinShoe();
+const mRShoe = makeMannequinShoe();
+
+let avatarMode = 'mannequin'; // 'mannequin' | 'smpl'
+let mArmLens = { uL: 0.295, fL: 0.265, uR: 0.295, fR: 0.265 };
+function computeArmLens(pose3d) {
+  const uL = [], fL = [], uR = [], fR = [];
+  if (pose3d && pose3d.frames) {
+    for (const fr of pose3d.frames) {
+      if (!fr || fr.length < 11) continue;
+      const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+      uL.push(dist(fr[5], fr[7])); fL.push(dist(fr[7], fr[9]));
+      uR.push(dist(fr[6], fr[8])); fR.push(dist(fr[8], fr[10]));
+    }
+  }
+  const med = (a, fb) => a.length ? Math.max(0.21, Math.min(0.36, a.sort((x, y) => x - y)[a.length >> 1])) : fb;
+  return { uL: med(uL, 0.295), fL: med(fL, 0.265), uR: med(uR, 0.295), fR: med(fR, 0.265) };
+}
+const mV1 = new THREE.Vector3(), mV2 = new THREE.Vector3(), mV3 = new THREE.Vector3();
+const mV4 = new THREE.Vector3(), mV5 = new THREE.Vector3(), mV6 = new THREE.Vector3();
+const mMidSh = new THREE.Vector3(), mMidHip = new THREE.Vector3(), mMidEar = new THREE.Vector3();
+const mSpine = new THREE.Vector3(), mChestFwd = new THREE.Vector3(), mPelvisFwd = new THREE.Vector3();
+const mHeadBase = new THREE.Vector3(), mQ1 = new THREE.Quaternion(), mQ2 = new THREE.Quaternion();
+const mLEl = new THREE.Vector3(), mREl = new THREE.Vector3(), mLWr = new THREE.Vector3(), mRWr = new THREE.Vector3();
+const mLHd = new THREE.Vector3(), mRHd = new THREE.Vector3(), mChestCtr = new THREE.Vector3();
+
+function mBasisFromLeftUp(outQ, leftAxis, approxUp, outFwd) {
+  if (leftAxis.lengthSq() < 1e-8 || approxUp.lengthSq() < 1e-8) return false;
+  vX.copy(leftAxis).normalize();
+  vY.copy(approxUp).normalize();
+  vZ.crossVectors(vX, vY);
+  if (vZ.lengthSq() < 1e-8) return false;
+  vZ.normalize();
+  vY.crossVectors(vZ, vX).normalize();
+  tmpM.makeBasis(vX, vY, vZ);
+  outQ.setFromRotationMatrix(tmpM);
+  if (outFwd) outFwd.copy(vZ);
+  return true;
+}
+
+function mPlaceBetween(mesh, a, b) {
+  const len = a.distanceTo(b);
+  mesh.position.copy(a).add(b).multiplyScalar(0.5);
+  if (len > 1e-5) {
+    mV6.subVectors(b, a).divideScalar(len);
+    mesh.quaternion.setFromUnitVectors(UP, mV6);
+  }
+  mesh.scale.set(1, Math.max(len, 1e-4), 1);
+}
+
+function updateMannequin(kp, cl, isLH) {
+  if (!kp || kp.length < 17) { mannequinGroup.visible = false; return; }
+  mannequinGroup.visible = true;
+  const isLeftLead = !isLH;
+  mMidSh.set((kp[5][0] + kp[6][0]) * 0.5, (kp[5][1] + kp[6][1]) * 0.5, (kp[5][2] + kp[6][2]) * 0.5);
+  mMidHip.set((kp[11][0] + kp[12][0]) * 0.5, (kp[11][1] + kp[12][1]) * 0.5, (kp[11][2] + kp[12][2]) * 0.5);
+  mMidEar.set((kp[3][0] + kp[4][0]) * 0.5, (kp[3][1] + kp[4][1]) * 0.5, (kp[3][2] + kp[4][2]) * 0.5);
+  mSpine.subVectors(mMidSh, mMidHip);
+  const torsoH = THREE.MathUtils.clamp(mSpine.length(), 0.30, 0.65);
+  const shW = THREE.MathUtils.clamp(Math.hypot(kp[5][0] - kp[6][0], kp[5][1] - kp[6][1], kp[5][2] - kp[6][2]), 0.24, 0.52);
+  const hipW = THREE.MathUtils.clamp(Math.hypot(kp[11][0] - kp[12][0], kp[11][1] - kp[12][1], kp[11][2] - kp[12][2]), 0.18, 0.42);
+
+  mV1.set(kp[5][0] - kp[6][0], kp[5][1] - kp[6][1], kp[5][2] - kp[6][2]);
+  const hasRib = mBasisFromLeftUp(mQ1, mV1, mSpine, mChestFwd);
+  if (hasRib) {
+    mRib.position.copy(mMidHip).lerp(mMidSh, 0.72);
+    mRib.quaternion.copy(mQ1);
+    mRib.scale.set(shW, torsoH, 1);
+  }
+  mV2.set(kp[11][0] - kp[12][0], kp[11][1] - kp[12][1], kp[11][2] - kp[12][2]);
+  const hasPelvis = mBasisFromLeftUp(mQ2, mV2, mSpine, mPelvisFwd);
+  if (hasPelvis) {
+    mV3.copy(mSpine).normalize();
+    mPelvis.position.copy(mMidHip).addScaledVector(mV3, -0.02);
+    mPelvis.quaternion.copy(mQ2);
+    mPelvis.scale.set(hipW, 1, 1);
+  }
+  if (hasRib && hasPelvis) {
+    mAbd.position.copy(mMidHip).lerp(mMidSh, 0.36);
+    mAbd.quaternion.slerpQuaternions(mQ2, mQ1, 0.48);
+    mAbd.scale.set((shW + hipW) * 0.5, torsoH, 1);
+  }
+
+  // Head + Golf Cap welded to headGroup (tracks ball via ear->nose gaze!)
+  mV1.set(kp[3][0] - kp[4][0], kp[3][1] - kp[4][1], kp[3][2] - kp[4][2]);
+  mV2.set(kp[0][0] - mMidEar.x, kp[0][1] - mMidEar.y, kp[0][2] - mMidEar.z);
+  let headOk = false;
+  if (mV1.lengthSq() > 1e-6 && mV2.lengthSq() > 1e-6) {
+    vX.copy(mV1).normalize();
+    vZ.copy(mV2).addScaledVector(vX, -mV2.dot(vX));
+    if (vZ.lengthSq() > 1e-6) {
+      vZ.normalize();
+      vY.crossVectors(vZ, vX);
+      if (vY.lengthSq() > 1e-6) {
+        vY.normalize();
+        tmpM.makeBasis(vX, vY, vZ);
+        mHeadGroup.quaternion.setFromRotationMatrix(tmpM);
+        headOk = true;
+      }
+    }
+  }
+  if (!headOk && hasRib) { mHeadGroup.quaternion.copy(mQ1); vY.copy(UP); }
+  mHeadGroup.position.copy(mMidEar).addScaledVector(vY, 0.018);
+  mHeadBase.copy(mMidEar).addScaledVector(vY, -0.055);
+  mPlaceBetween(mNeck, mMidSh, mHeadBase);
+
+  // Align shared golf cap right onto mannequin head
+  capGroup.position.copy(mHeadGroup.position).addScaledVector(vY, 0.008);
+  capGroup.quaternion.copy(mHeadGroup.quaternion);
+
+  // Closed-form 2-Bone Analytical Arm IK locked 0.00 mm onto 3D club grip
+  mLEl.set(kp[7][0], kp[7][1], kp[7][2]);
+  mREl.set(kp[8][0], kp[8][1], kp[8][2]);
+  mLWr.set(kp[9][0], kp[9][1], kp[9][2]);
+  mRWr.set(kp[10][0], kp[10][1], kp[10][2]);
+  let clubLocked = false;
+  if (cl) {
+    const gP = mV1.set(cl[0][0], cl[0][1], cl[0][2]);
+    const hP = mV2.set(cl[1][0], cl[1][1], cl[1][2]);
+    const uS = mV3.subVectors(hP, gP);
+    if (uS.lengthSq() > 0.16) {
+      uS.normalize();
+      const capOff = activeSwing?.club3d?.grip_end === 'cap' ? 0.0 : -0.04;
+      const leadOff = capOff + 0.065, trailOff = capOff + 0.135;
+      if (isLeftLead) {
+        mLHd.copy(gP).addScaledVector(uS, leadOff);
+        mRHd.copy(gP).addScaledVector(uS, trailOff);
+      } else {
+        mRHd.copy(gP).addScaledVector(uS, leadOff);
+        mLHd.copy(gP).addScaledVector(uS, trailOff);
+      }
+      mChestCtr.copy(mMidHip).lerp(mMidSh, 0.72);
+      const solveIK = (shPt, elRef, palmTgt, L1, L2Fore, elOut, wrOut) => {
+        const handLen = 0.065, L2 = L2Fore + handLen;
+        vA.set(shPt[0], shPt[1], shPt[2]);
+        vB.set(elRef[0], elRef[1], elRef[2]);
+        if (hasRib) {
+          vC.subVectors(vB, mChestCtr);
+          const fwd = vC.dot(mChestFwd);
+          if (vC.length() < 0.18 && fwd < 0.09) vB.addScaledVector(mChestFwd, 0.09 - fwd);
+        }
+        vD.subVectors(palmTgt, vA);
+        const rawD = vD.length();
+        if (rawD < 1e-4) { elOut.copy(vB); wrOut.copy(palmTgt); return; }
+        vD.divideScalar(rawD);
+        const maxR = (L1 + L2) * 0.996;
+        const sc = rawD > maxR ? rawD / maxR : 1.0;
+        const sL1 = L1 * sc, sL2 = L2 * sc;
+        const dEff = THREE.MathUtils.clamp(rawD, Math.abs(sL1 - sL2) + 0.025, (sL1 + sL2) * 0.996);
+        const a = (sL1 * sL1 - sL2 * sL2 + dEff * dEff) / (2 * dEff);
+        const h = Math.sqrt(Math.max(0, sL1 * sL1 - a * a));
+        vE.subVectors(vB, vA);
+        vE.addScaledVector(vD, -vE.dot(vD));
+        if (vE.lengthSq() < 1e-6) vE.set(0, -1, 0).addScaledVector(vD, vD.y);
+        vE.normalize();
+        elOut.copy(vA).addScaledVector(vD, a).addScaledVector(vE, h);
+        vC.subVectors(palmTgt, elOut);
+        const fl = vC.length();
+        if (fl > handLen + 0.04) wrOut.copy(palmTgt).addScaledVector(vC, -handLen / fl);
+        else wrOut.copy(elOut).lerp(palmTgt, 0.78);
+      };
+      solveIK(kp[5], kp[7], mLHd, mArmLens.uL, mArmLens.fL, mLEl, mLWr);
+      solveIK(kp[6], kp[8], mRHd, mArmLens.uR, mArmLens.fR, mREl, mRWr);
+      clubLocked = true;
+    }
+  }
+
+  const getPt = (idx, out) => {
+    if (idx === 7) return out.copy(mLEl);
+    if (idx === 8) return out.copy(mREl);
+    if (idx === 9) return out.copy(mLWr);
+    if (idx === 10) return out.copy(mRWr);
+    return out.set(kp[idx][0], kp[idx][1], kp[idx][2]);
+  };
+  for (let i = 0; i < M_LIMBS.length; i++) {
+    getPt(M_LIMBS[i].a, mV4);
+    getPt(M_LIMBS[i].b, mV5);
+    mPlaceBetween(mLimbMeshes[i], mV4, mV5);
+  }
+  for (let i = 0; i < M_CAPS.length; i++) {
+    getPt(M_CAPS[i].idx, mV4);
+    mCapMeshes[i].position.copy(mV4);
+  }
+  mV4.copy(isLeftLead ? mLEl : mREl);
+  mV5.copy(isLeftLead ? mLWr : mRWr);
+  mV6.subVectors(mV5, mV4);
+  if (mV6.lengthSq() > 1e-6) {
+    mV6.normalize();
+    mV4.copy(mV5).addScaledVector(mV6, -0.024);
+    mPlaceBetween(mLeadCuff, mV4, mV5);
+  }
+  const placeGlove = (mesh, wrV, hdV, elV) => {
+    if (clubLocked) {
+      mV6.subVectors(hdV, wrV);
+      const d = mV6.length();
+      if (d > 0.005) {
+        mV6.divideScalar(d);
+        mesh.position.copy(wrV).lerp(hdV, 0.72);
+        mesh.quaternion.setFromUnitVectors(UP, mV6);
+        mesh.scale.set(1, 1, 1);
+        return;
+      }
+    }
+    mV6.subVectors(wrV, elV);
+    if (mV6.lengthSq() > 1e-6) mV6.normalize(); else mV6.set(0, -1, 0);
+    mesh.position.copy(wrV).addScaledVector(mV6, 0.042);
+    mesh.quaternion.setFromUnitVectors(UP, mV6);
+    mesh.scale.set(1, 1, 1);
+  };
+  placeGlove(mLHand, mLWr, mLHd, mLEl);
+  placeGlove(mRHand, mRWr, mRHd, mREl);
+
+  // Shoes planted cleanly on plates
+  const placeShoe = (shoe, heel, toeA, toeB, ank) => {
+    if (heel && toeA && toeB) {
+      mV1.set(heel[0], heel[1], heel[2]);
+      mV2.set((toeA[0] + toeB[0]) * 0.5, (toeA[1] + toeB[1]) * 0.5, (toeA[2] + toeB[2]) * 0.5);
+      vZ.subVectors(mV2, mV1);
+      vZ.y = Math.max(-0.25, Math.min(0.45, vZ.y));
+      if (vZ.lengthSq() < 1e-5) vZ.set(0, 0, 1); else vZ.normalize();
+      vX.crossVectors(UP, vZ).normalize();
+      vY.crossVectors(vZ, vX).normalize();
+      tmpM.makeBasis(vX, vY, vZ);
+      shoe.quaternion.setFromRotationMatrix(tmpM);
+      shoe.position.copy(mV1).lerp(mV2, 0.42);
+      shoe.position.y = Math.max(PLATE_TOP_Y, Math.min(mV1.y, mV2.y) - 0.015);
+    } else if (ank) {
+      shoe.position.set(ank[0], PLATE_TOP_Y, ank[2] + 0.04);
+      shoe.quaternion.identity();
+    }
+  };
+  const hasFeet = kp.length >= 23 && kp[19] && kp[17] && kp[18] && kp[22] && kp[20] && kp[21];
+  placeShoe(mLShoe, hasFeet ? kp[19] : null, hasFeet ? kp[17] : null, hasFeet ? kp[18] : null, kp[15]);
+  placeShoe(mRShoe, hasFeet ? kp[22] : null, hasFeet ? kp[20] : null, hasFeet ? kp[21] : null, kp[16]);
+}
 
 // ── Tour Forged Iron Golf Club ───────────────────────────────────────────
 const clubGroup = new THREE.Group();
@@ -733,54 +1061,67 @@ function updateFrame(t) {
   document.getElementById('time-readout').textContent = `${t.toFixed(3)}s`;
   document.getElementById('scrubber').value = String(t);
 
-  // 1) Interpolate 6,890 SMPL vertices
-  const { nFrames, nVerts, scale, times, vertsQ } = activeMesh;
-  const stride = nVerts * 3;
-  let lo = 0, hi = nFrames - 1;
-  if (t <= times[0]) lo = hi = 0;
-  else if (t >= times[nFrames - 1]) lo = hi = nFrames - 1;
-  else {
-    while (hi - lo > 1) {
-      const mid = (lo + hi) >> 1;
-      if (times[mid] <= t) lo = mid; else hi = mid;
+  // 1) Avatar update: Sportsbox/GEARS Articulated Mannequin (default) OR 6,890-vert SMPL mesh
+  const kpNow = samplePose(activeSwing.pose3d, t);
+  const clForIK = sampleClub(activeSwing.club3d, t);
+  const useMannequin = avatarMode === 'mannequin' && !!kpNow;
+  bodyMesh.visible = !useMannequin;
+  mannequinGroup.visible = useMannequin;
+  if (useMannequin) {
+    if (!mArmLens._sid || mArmLens._sid !== activeSwing.id) {
+      mArmLens = computeArmLens(activeSwing.pose3d);
+      mArmLens._sid = activeSwing.id;
     }
-  }
-  const span = times[hi] - times[lo];
-  const alpha = span > 1e-6 ? Math.max(0, Math.min(1, (t - times[lo]) / span)) : 0;
-  const fKey = lo + alpha;
-  const posAttr = bodyGeo.getAttribute('position');
-  const dst = posAttr.array;
-  if (Math.abs(fKey - lastMeshFrameKey) > 1e-4) {
-    lastMeshFrameKey = fKey;
-    const off0 = lo * stride, off1 = hi * stride;
-    const w0 = (1 - alpha) * scale, w1 = alpha * scale;
-    for (let i = 0; i < stride; i++) dst[i] = vertsQ[off0 + i] * w0 + vertsQ[off1 + i] * w1;
-    posAttr.needsUpdate = true;
-    bodyGeo.computeVertexNormals();
-  }
-
-  // 2) Weld GEARS baseball cap & golf shoes to SMPL vertices
-  const readV = (idx, out) => out.set(dst[idx * 3], dst[idx * 3 + 1], dst[idx * 3 + 2]);
-  if (nVerts === 6890) {
-    readV(SMPL_HEAD.brow, vA);
-    readV(SMPL_HEAD.occiput, vB);
-    readV(SMPL_HEAD.lEar, vC);
-    readV(SMPL_HEAD.rEar, vD);
-    vE.copy(vA).add(vB).multiplyScalar(0.5);
-    vZ.subVectors(vA, vB);
-    vX.subVectors(vC, vD);
-    if (vZ.lengthSq() > 1e-6 && vX.lengthSq() > 1e-6) {
-      vZ.normalize(); vX.normalize();
-      vY.crossVectors(vZ, vX);
-      if (vY.lengthSq() > 1e-6) {
-        vY.normalize();
-        vX.crossVectors(vY, vZ).normalize();
-        tmpM.makeBasis(vX, vY, vZ);
-        capGroup.position.copy(vE);
-        capGroup.quaternion.setFromRotationMatrix(tmpM);
+    updateMannequin(kpNow, clForIK, activeSwing.handedness === 'left');
+  } else {
+    // Interpolate 6,890 SMPL vertices
+    const { nFrames, nVerts, scale, times, vertsQ } = activeMesh;
+    const stride = nVerts * 3;
+    let lo = 0, hi = nFrames - 1;
+    if (t <= times[0]) lo = hi = 0;
+    else if (t >= times[nFrames - 1]) lo = hi = nFrames - 1;
+    else {
+      while (hi - lo > 1) {
+        const mid = (lo + hi) >> 1;
+        if (times[mid] <= t) lo = mid; else hi = mid;
       }
     }
-    if (leftShoe) { /* handled natively by dark navy SMPL foot region */ }
+    const span = times[hi] - times[lo];
+    const alpha = span > 1e-6 ? Math.max(0, Math.min(1, (t - times[lo]) / span)) : 0;
+    const fKey = lo + alpha;
+    const posAttr = bodyGeo.getAttribute('position');
+    const dst = posAttr.array;
+    if (Math.abs(fKey - lastMeshFrameKey) > 1e-4) {
+      lastMeshFrameKey = fKey;
+      const off0 = lo * stride, off1 = hi * stride;
+      const w0 = (1 - alpha) * scale, w1 = alpha * scale;
+      for (let i = 0; i < stride; i++) dst[i] = vertsQ[off0 + i] * w0 + vertsQ[off1 + i] * w1;
+      posAttr.needsUpdate = true;
+      bodyGeo.computeVertexNormals();
+    }
+
+    // 2) Weld GEARS baseball cap to SMPL vertices
+    const readV = (idx, out) => out.set(dst[idx * 3], dst[idx * 3 + 1], dst[idx * 3 + 2]);
+    if (nVerts === 6890) {
+      readV(SMPL_HEAD.brow, vA);
+      readV(SMPL_HEAD.occiput, vB);
+      readV(SMPL_HEAD.lEar, vC);
+      readV(SMPL_HEAD.rEar, vD);
+      vE.copy(vA).add(vB).multiplyScalar(0.5);
+      vZ.subVectors(vA, vB);
+      vX.subVectors(vC, vD);
+      if (vZ.lengthSq() > 1e-6 && vX.lengthSq() > 1e-6) {
+        vZ.normalize(); vX.normalize();
+        vY.crossVectors(vZ, vX);
+        if (vY.lengthSq() > 1e-6) {
+          vY.normalize();
+          vX.crossVectors(vY, vZ).normalize();
+          tmpM.makeBasis(vX, vY, vZ);
+          capGroup.position.copy(vE);
+          capGroup.quaternion.setFromRotationMatrix(tmpM);
+        }
+      }
+    }
   }
 
   // 3) Golf club
@@ -879,7 +1220,7 @@ document.querySelectorAll('#cam-bar .pill-btn').forEach(b => {
 document.querySelectorAll('#swing-bar .swing-pill').forEach(b => {
   b.onclick = () => void loadSwing(b.dataset.sid);
 });
-document.querySelectorAll('#layer-bar .pill-btn').forEach(b => {
+document.querySelectorAll('#layer-bar .pill-btn[data-layer]').forEach(b => {
   b.onclick = () => {
     const k = b.dataset.layer;
     layers[k] = !layers[k];
@@ -887,6 +1228,15 @@ document.querySelectorAll('#layer-bar .pill-btn').forEach(b => {
     if (k === 'arc' && clubTrailObj) clubTrailObj.visible = layers.arc;
   };
 });
+const avatarBtn = document.getElementById('btn-avatar');
+if (avatarBtn) {
+  avatarBtn.onclick = () => {
+    avatarMode = avatarMode === 'mannequin' ? 'smpl' : 'mannequin';
+    avatarBtn.textContent = avatarMode === 'mannequin' ? 'Mannequin' : 'SMPL Mesh';
+    avatarBtn.classList.toggle('on', avatarMode === 'mannequin');
+    updateFrame(curTime);
+  };
+}
 
 window.addEventListener('keydown', e => {
   if (e.code === 'Space') { e.preventDefault(); playing = !playing; syncPlayBtn(); }
