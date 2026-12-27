@@ -43,8 +43,9 @@
       <div class="nav-links">
         <a href="#film">Film</a>
         <a href="#stack">Tech Stack</a>
-        <a href="#explorer">3D Explorer</a>
-        <a href="#hardware">Hardware R&amp;D</a>
+        <a href="#explorer">3D Lab</a>
+        <a href="#benchmarks">Drift Suite</a>
+        <a href="#hardware">Hardware</a>
       </div>
 
       <a href="#explorer" class="btn btn-primary btn-sm">Launch 3D Lab</a>
@@ -71,28 +72,28 @@
         <div class="hero-actions">
           <button type="button" class="btn btn-primary" id="heroPlayTrigger">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            Watch Motion Lab Reel
+            Watch DPI 2026 Film
           </button>
-          <a href="#explorer" class="btn btn-ghost">Explore Live 3D Swing</a>
-          <a href="#hardware" class="btn btn-ghost">Inspect Force Plate CAD</a>
+          <a href="#explorer" class="btn btn-ghost">Launch 5-Mode 3D Lab</a>
+          <a href="#benchmarks" class="btn btn-ghost">View Drift Benchmarks</a>
         </div>
       </div>
 
-      <!-- Cinema Video Frame (Motion Lab 3D Reel + Full-Stack Film Switcher) -->
+      <!-- Cinema Video Frame (Full-Audio System Film Default + 3D Visual Reels) -->
       <div class="cinema-shell reveal" id="cinemaShell">
         <div class="cinema-chrome">
           <div class="chrome-left">
             <span class="rec-dot"></span>
-            <span class="mono" id="cinemaFileLabel">DPI_MOTION_LAB_2026.MP4</span>
+            <span class="mono" id="cinemaFileLabel">DPI_PROMO_2026.MP4</span>
             <span class="sep">·</span>
-            <span class="mono muted" id="cinemaDescLabel">1080P · EXPLODED PLATES · 3D SWING · BALL FLIGHT</span>
+            <span class="mono muted" id="cinemaDescLabel">1080P · FULL AUDIO · SYSTEM OVERVIEW</span>
           </div>
           <div class="chrome-right" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-ghost btn-xs cinema-reel-btn active" data-reel="motion" style="padding:4px 10px;font-size:11px;border-color:rgba(255,213,74,0.45);color:#ffd54a;">Motion Lab 3D</button>
+            <button type="button" class="btn btn-ghost btn-xs cinema-reel-btn active" data-reel="promo" style="padding:4px 10px;font-size:11px;border-color:rgba(255,213,74,0.45);color:#ffd54a;">System Film · Audio</button>
+            <button type="button" class="btn btn-ghost btn-xs cinema-reel-btn" data-reel="motion" style="padding:4px 10px;font-size:11px;">Motion Lab 3D</button>
             <button type="button" class="btn btn-ghost btn-xs cinema-reel-btn" data-reel="v3c" style="padding:4px 10px;font-size:11px;">V3-C Hardware</button>
             <button type="button" class="btn btn-ghost btn-xs cinema-reel-btn" data-reel="ghost" style="padding:4px 10px;font-size:11px;">Posture Ghost</button>
             <button type="button" class="btn btn-ghost btn-xs cinema-reel-btn" data-reel="bag" style="padding:4px 10px;font-size:11px;">Full-Bag Flight</button>
-            <button type="button" class="btn btn-ghost btn-xs cinema-reel-btn" data-reel="promo" style="padding:4px 10px;font-size:11px;">System Film</button>
           </div>
         </div>
         <div class="video-stage">
@@ -101,15 +102,15 @@
             controls
             playsinline
             preload="metadata"
-            poster="assets/video/dpi-motion-lab-poster.jpg"
+            poster="assets/promo-poster.jpg"
           >
-            <source src="assets/video/dpi-motion-lab.mp4" type="video/mp4" />
+            <source src="assets/dpi-promo-2026.mp4" type="video/mp4" />
           </video>
-          <button type="button" class="video-overlay" id="videoOverlay" aria-label="Play DPI Motion Lab 3D Reel">
+          <button type="button" class="video-overlay" id="videoOverlay" aria-label="Play DPI 2026 Promo Film with Audio">
             <span class="play-ring">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             </span>
-            <span class="overlay-label mono" id="videoOverlayLabel">PLAY DPI MOTION LAB REEL · 1080P</span>
+            <span class="overlay-label mono" id="videoOverlayLabel">PLAY DPI 2026 FILM (AUDIO) · 0:54</span>
           </button>
         </div>
       </div>
@@ -193,8 +194,8 @@
 
         <!-- Card 3: Markerless 3D Body + Club -->
         <article class="tech-card reveal">
-          <div class="tech-media lightbox-trigger" data-src="assets/tech/skeleton-3d-p8.jpg" data-caption="6,890-Vertex Sculpted NLF v0.3.2 Golfer, YOLO11 Club-Pose & Real-Time ESP32 Ground Force Vectors (0.63 px Stereo)">
-            <img src="assets/tech/skeleton-3d-p8.jpg" alt="Three-panel sculpted 3D golfer showing P4 Top, P6 Delivery, and P7 Impact with club arc and force plate arrows" loading="lazy" />
+          <div class="tech-media lightbox-trigger" data-src="assets/tech/skeleton-3d-p8.jpg" data-caption="6,890-Vertex Sculpted NLF v0.3.2 Golfer, Glowing Club Delivery Arc & Real-Time ESP32 Ground Force Vectors (0.63 px Stereo)">
+            <img src="assets/tech/skeleton-3d-p8.jpg" alt="Obsidian 6,890-vertex sculpted 3D golfer with glowing gold club delivery arc and live Trail/Lead ESP32 force plates" loading="lazy" />
             <span class="zoom-pill mono">ZOOM</span>
           </div>
           <div class="tech-body">
@@ -379,10 +380,88 @@
       </div>
     </section>
 
+    <!-- Personal Benchmarking & Drift Tracking Suite -->
+    <section class="section container" id="benchmarks">
+      <div class="section-head reveal">
+        <span class="section-kicker mono">03 · LONGITUDINAL BENCHMARKING &amp; DRIFT SUITE</span>
+        <h2>Track Mechanical Drift.<br /><span class="muted-heading">Prove Real Progress.</span></h2>
+        <p class="section-sub">
+          Every swing automatically logs into a permanent personal biomechanics archive — monitoring
+          20 force-plate, 3D posture, and launch-monitor KPIs across days and weeks so you can spot
+          subtle mechanical drift early and verify real improvement against Tour benchmarks.
+        </p>
+      </div>
+
+      <div class="stack-grid">
+        <!-- Featured Wide: Multi-Metric Drift Ledger -->
+        <article class="tech-card tech-card-wide reveal">
+          <div class="tech-media lightbox-trigger" data-src="assets/tech/benchmark-drift-cards.jpg" data-caption="DPI Mechanics Drift Suite — Baseline vs. Recent Tracking Across 20 Force-Plate, 3D Posture & Launch KPIs">
+            <img src="assets/tech/benchmark-drift-cards.jpg" alt="DPI Mechanics Drift Over Time chart and 10 live sparkline drift cards showing Improving, Stable, and Drifting metrics" loading="lazy" />
+            <span class="zoom-pill mono">CLICK TO INSPECT</span>
+          </div>
+          <div class="tech-body">
+            <div class="tech-meta">
+              <span class="tag tag-emerald mono">DRIFT LEDGER · 20 KPIS</span>
+              <span class="mono muted">BASELINE VS. RECENT</span>
+            </div>
+            <h3>Automated Mechanics Drift Tracking</h3>
+            <p>
+              Continuously compares your recent swings against your personal baseline across force transfer,
+              posture maintenance, early extension, tempo, and strike quality — flagging exactly which
+              mechanics are improving versus drifting out of your target window.
+            </p>
+            <ul class="tech-specs mono">
+              <li>Live sparklines &amp; target bands per metric (By Day or Per Swing)</li>
+              <li>Instant Improving / Stable / Drifting status across 140+ swings</li>
+              <li>Click any swing dot to jump straight into its 3D replay</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 2: Daily Loss of Posture Benchmark -->
+        <article class="tech-card reveal">
+          <div class="tech-media lightbox-trigger" data-src="assets/tech/benchmark-posture-drift.jpg" data-caption="Daily Loss of Posture Benchmark — Tracking Address-to-Impact Stand-Up Against Tour Target (≤ 5.0°)">
+            <img src="assets/tech/benchmark-posture-drift.jpg" alt="Daily Loss of Posture Benchmark showing progression from 15.6 degrees down to 10.7 degrees across sessions" loading="lazy" />
+            <span class="zoom-pill mono">ZOOM</span>
+          </div>
+          <div class="tech-body">
+            <div class="tech-meta">
+              <span class="tag tag-cyan mono">POSTURE BENCHMARK · BY DAY</span>
+            </div>
+            <h3>Daily Loss of Posture Benchmark</h3>
+            <p>
+              Aggregates verified dual-camera swings by session day to track Address → P4 → P7 spine tilt,
+              head lift, hand rise, and tush thrust — documenting a <strong>-4.9° (-31%) reduction</strong>
+              toward the Tour ≤ 5.0° target.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3: Full-Bag Gapping & Dispersion Matrix -->
+        <article class="tech-card reveal">
+          <div class="tech-media lightbox-trigger" data-src="assets/tech/benchmark-bag-gapping.jpg" data-caption="DPI Full-Bag Gapping & 80% Dispersion Matrix — 8 Clubs · 207 Measured Shots">
+            <img src="assets/tech/benchmark-bag-gapping.jpg" alt="Top-down driving range dispersion map with 80 percent ellipses per club and carry gapping ladder" loading="lazy" />
+            <span class="zoom-pill mono">ZOOM</span>
+          </div>
+          <div class="tech-body">
+            <div class="tech-meta">
+              <span class="tag tag-gold mono">BAG MATRIX · 8 CLUBS · 207 SHOTS</span>
+            </div>
+            <h3>Full-Bag Gapping &amp; 80% Dispersion</h3>
+            <p>
+              Top-down shot pattern ellipses and carry-gap ladders across every club in the bag
+              (<strong>4i → LW</strong>) with per-club carry, total, ball speed, smash, spin, launch,
+              and 1-click bulk club re-tagging.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- Hardware & R&D Gallery -->
     <section class="section container" id="hardware">
       <div class="section-head reveal">
-        <span class="section-kicker mono">03 · CUSTOM FORCE PLATE HARDWARE R&amp;D</span>
+        <span class="section-kicker mono">04 · CUSTOM FORCE PLATE HARDWARE R&amp;D</span>
         <h2>From Garage Prototype to<br /><span class="muted-heading">Machined Aluminum Pods.</span></h2>
         <p class="section-sub">
           Every force plate generation is engineered in-house for high stiffness, zero load-path shunting,

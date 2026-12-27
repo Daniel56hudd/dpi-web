@@ -43,8 +43,8 @@
       src: "assets/dpi-promo-2026.mp4",
       poster: "assets/promo-poster.jpg",
       file: "DPI_PROMO_2026.MP4",
-      desc: "1080P · FULL-STACK SYSTEM OVERVIEW",
-      overlay: "PLAY DPI 2026 FILM · 0:54",
+      desc: "1080P · FULL AUDIO · SYSTEM OVERVIEW",
+      overlay: "PLAY DPI 2026 FILM (AUDIO) · 0:54",
     },
   };
 
