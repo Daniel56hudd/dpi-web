@@ -320,48 +320,6 @@ const targetLineMat = new THREE.LineBasicMaterial({ color: '#e8f0e9', transparen
 const targetLine = new THREE.Line(new THREE.BufferGeometry(), targetLineMat);
 scene.add(targetLine);
 
-// ── GEARS Cap & Golf Shoes ───────────────────────────────────────────────
-function createCurvedCapBrimGeometry() {
-  const shape = new THREE.Shape();
-  const hw = 0.088, len = 0.084;
-  shape.moveTo(-hw, 0);
-  shape.bezierCurveTo(-hw * 0.96, len * 0.72, -hw * 0.46, len, 0, len);
-  shape.bezierCurveTo(hw * 0.46, len, hw * 0.96, len * 0.72, hw, 0);
-  shape.quadraticCurveTo(0, -0.022, -hw, 0);
-  const geo = new THREE.ExtrudeGeometry(shape, {
-    depth: 0.0036, bevelEnabled: true, bevelThickness: 0.0012, bevelSize: 0.0012, bevelSegments: 2, curveSegments: 20,
-  });
-  geo.rotateX(Math.PI / 2);
-  const pos = geo.attributes.position;
-  for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
-    const u = THREE.MathUtils.clamp(x / hw, -1, 1);
-    const v = THREE.MathUtils.clamp(z / len, 0, 1);
-    pos.setXYZ(i, x, y - 0.015 * u * u - 0.005 * v, z);
-  }
-  pos.needsUpdate = true;
-  geo.computeVertexNormals();
-  return geo;
-}
-
-const capGroup = new THREE.Group();
-{
-  const capMat = new THREE.MeshStandardMaterial({ color: '#13263d', roughness: 0.78, metalness: 0.05 });
-  const crown = new THREE.Mesh(new THREE.SphereGeometry(0.104, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.58), capMat);
-  crown.position.set(0, -0.004, -0.002);
-  crown.scale.set(0.96, 1.15, 1.13);
-  crown.castShadow = crown.receiveShadow = true;
-  capGroup.add(crown);
-  const btn = new THREE.Mesh(new THREE.SphereGeometry(0.0075, 12, 8), capMat);
-  btn.position.set(0, 0.116, -0.004);
-  capGroup.add(btn);
-  const brim = new THREE.Mesh(createCurvedCapBrimGeometry(), capMat);
-  brim.position.set(0, 0.004, 0.094);
-  brim.castShadow = brim.receiveShadow = true;
-  capGroup.add(brim);
-  scene.add(capGroup);
-}
-
 const leftShoe = null;
 const rightShoe = null;
 
@@ -571,10 +529,6 @@ function updateMannequin(kp, cl, isLH) {
   mHeadGroup.position.copy(mMidEar).addScaledVector(vY, 0.018);
   mHeadBase.copy(mMidEar).addScaledVector(vY, -0.055);
   mPlaceBetween(mNeck, mMidSh, mHeadBase);
-
-  // Align shared golf cap right onto mannequin head
-  capGroup.position.copy(mHeadGroup.position).addScaledVector(vY, 0.008);
-  capGroup.quaternion.copy(mHeadGroup.quaternion);
 
   // Closed-form 2-Bone Analytical Arm IK locked 0.00 mm onto 3D club grip
   mLEl.set(kp[7][0], kp[7][1], kp[7][2]);
@@ -979,10 +933,9 @@ async function loadSwing(sid) {
     const cFace = new THREE.Color('#7fa0c4');
     const cHands = new THREE.Color('#95b5d8');
     const cShoe = new THREE.Color('#0f1f33');
-    const cCap = new THREE.Color('#13263d');
     for (let i = 0; i < nV; i++) {
       const r = smplRegions && i < smplRegions.length ? smplRegions[i] : 0;
-      const c = r === 1 ? cFace : r === 2 ? cHands : r === 3 ? cShoe : r === 4 ? cCap : cSuit;
+      const c = (r === 1 || r === 4) ? cFace : r === 2 ? cHands : r === 3 ? cShoe : cSuit;
       colArr[i * 3] = c.r; colArr[i * 3 + 1] = c.g; colArr[i * 3 + 2] = c.b;
     }
     bodyGeo.setAttribute('color', new THREE.BufferAttribute(colArr, 3));
@@ -1098,29 +1051,6 @@ function updateFrame(t) {
       for (let i = 0; i < stride; i++) dst[i] = vertsQ[off0 + i] * w0 + vertsQ[off1 + i] * w1;
       posAttr.needsUpdate = true;
       bodyGeo.computeVertexNormals();
-    }
-
-    // 2) Weld GEARS baseball cap to SMPL vertices
-    const readV = (idx, out) => out.set(dst[idx * 3], dst[idx * 3 + 1], dst[idx * 3 + 2]);
-    if (nVerts === 6890) {
-      readV(SMPL_HEAD.brow, vA);
-      readV(SMPL_HEAD.occiput, vB);
-      readV(SMPL_HEAD.lEar, vC);
-      readV(SMPL_HEAD.rEar, vD);
-      vE.copy(vA).add(vB).multiplyScalar(0.5);
-      vZ.subVectors(vA, vB);
-      vX.subVectors(vC, vD);
-      if (vZ.lengthSq() > 1e-6 && vX.lengthSq() > 1e-6) {
-        vZ.normalize(); vX.normalize();
-        vY.crossVectors(vZ, vX);
-        if (vY.lengthSq() > 1e-6) {
-          vY.normalize();
-          vX.crossVectors(vY, vZ).normalize();
-          tmpM.makeBasis(vX, vY, vZ);
-          capGroup.position.copy(vE);
-          capGroup.quaternion.setFromRotationMatrix(tmpM);
-        }
-      }
     }
   }
 
