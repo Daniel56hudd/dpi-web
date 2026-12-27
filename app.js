@@ -40,8 +40,8 @@
       overlay: "PLAY FULL-BAG 3D BALL FLIGHT",
     },
     promo: {
-      src: "assets/dpi-promo-2026.mp4",
-      poster: "assets/promo-poster.jpg",
+      src: "assets/dpi-promo-2026.mp4?v=2",
+      poster: "assets/promo-poster.jpg?v=2",
       file: "DPI_PROMO_2026.MP4",
       desc: "1080P · FULL AUDIO · SYSTEM OVERVIEW",
       overlay: "PLAY DPI 2026 FILM (AUDIO) · 0:54",
